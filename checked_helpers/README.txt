@@ -6,7 +6,12 @@ and a statement diagnostic. No original open conjecture is claimed solved.
 - Green39: deterministic repair/greedy lemmas and exact fixed-template counts.
 - Green28: rational fair-factor cases and a thin-factor exclusion whose first
   fractional coefficient is specifically at degree one. The unrestricted
-  real-coefficient case remains open.
+  real-coefficient case remains open. The PMF bridge proves that if one finite
+  marginal has rational probabilities and an independent sum is uniform, both
+  marginals are uniform. It copies the pinned Green28/IsZeroOne definitions
+  explicitly and adapts the accepted MO339137 bridge (credited in source);
+  its self-contained Mathlib import audit passed. Original FC import audit
+  still awaits the shared-library source build.
 - Security LP: the old binary-dimension output promise is impossible; an
   already-pending corrected reduction supplies the repair route. This does
   not refute the security-game conjecture.
@@ -14,8 +19,10 @@ and a statement diagnostic. No original open conjecture is claimed solved.
   individual irrationalities, leaving mixed nonresonance and the analytic
   criterion. PR19627 full CI is pending; its narrow exact-definition audit
   passed. https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/19627
-- Argmax: deterministic two-sided survival transport and profile-shift lemmas;
+- Argmax: deterministic two-sided survival transport and profile-shift lemmas.
+  Conditional reduction PR20394 passed the unchanged full local site checker;
   the original Brownian/random-walk probability estimates are not proved.
+  https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/20394
 
 Use the exact Lean v4.33.1 and pinned Mathlib described in research-infra.
 Named axioms audits use only propext, Classical.choice and Quot.sound.

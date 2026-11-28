@@ -21,8 +21,10 @@
   "checked_helpers/argmax-tail-profile-inline.lean": "7ab40df1d5a18387f88c324e16db7bc7e678892499798efc97dbd74f908d3c4d",
   "checked_helpers/argmax-tail-transport-minimal.lean": "db0ef888e78836a7b537c90b3128e1a9d1fd5f75d160391aa40b2ba58c0034c6",
   "checked_helpers/security-lp-diagnostic.lean": "fe958b64bdd2197caebcdc53f9ed49faeea5e5a8cb8e6e4b7d0133da1debcf82",
-  "checked_helpers/README.txt": "4a9e25355b2e26ee930bf05e395f061479b5ca988b3827b297e9969926b66a65",
+  "checked_helpers/README.txt": "09a620807c3eaa921987096773cad5fa42726cb31880c0913d942f9a78c3b483",
   "checked_helpers/benford-refined-reduction.axioms.txt": "ac5c6fd205937822af55e59a83778b9a7146e1eccda0088ba2a2c3d94c354a1e",
   "checked_helpers/green28-structure-thin-factor.axioms.txt": "9dd7a6433514f5b291f0a2d8172d8cad25b830480ebcb57c16df8b56520ecaad",
-  "checked_helpers/green28-rational.axioms.txt": "42cc3e93442f2e8ac080aac341b52bfcfa95447410b0f59a9648e0a09376939f"
+  "checked_helpers/green28-rational.axioms.txt": "42cc3e93442f2e8ac080aac341b52bfcfa95447410b0f59a9648e0a09376939f",
+  "checked_helpers/green28-rational-pmf.axioms.txt": "99e227c28f083827f381b7ae781ed6721fa7405413168724f11ff0d3ed1a0848",
+  "checked_helpers/green28-rational-pmf.lean": "387ba71413ae02e2292e1201afee25e105788bbbeeb8b72b0e9be58e117b35d1"
 }

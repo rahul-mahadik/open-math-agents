@@ -1,0 +1,13 @@
+/workspace/scratch/public-artifact-audits/20261128T050056Z-helper-0wy643fg/helper_audit.lean:37:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/public-artifact-audits/20261128T050056Z-helper-0wy643fg/helper_audit.lean:104:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/public-artifact-audits/20261128T050056Z-helper-0wy643fg/helper_audit.lean:112:35: warning: Try `simp at hP0` instead of `simpa using hP0`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/workspace/scratch/public-artifact-audits/20261128T050056Z-helper-0wy643fg/helper_audit.lean:113:35: warning: Try `simp at hQ0` instead of `simpa using hQ0`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'OMA.MO339137.one_rational_marginal_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

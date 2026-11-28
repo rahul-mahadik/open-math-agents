@@ -1,4 +1,5 @@
 import OMAStatements.S_mo_433629
+import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -639,6 +640,123 @@ theorem sharp_w1_hoeffding {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} (hn : 0 <
   simpa only [field, abs_sub_comm] using w1_le_integral_abs_cdf_sub ν (empirical κ w) a b hν hw
 
 end CompactRandomMeasures
+
+namespace CompactRandomMeasures
+open MeasureTheory ProbabilityTheory Real Set
+open scoped ENNReal BigOperators
+open RandomMeasureConcentration MO433629W1CDF
+
+/-- Independent outcomes may be realized on any common probability space:
+their joint law is the product of their marginals. -/
+theorem sharp_w1_hoeffding_on_space {Θ E : Type*} [MeasurableSpace Θ] [MeasurableSpace E]
+    {n : ℕ} (hn : 0 < n) (μ : Measure Θ) [IsProbabilityMeasure μ]
+    (Y : Θ → Fin n → E) (hY : Measurable Y)
+    (p : Fin n → Measure E) [∀ i, IsProbabilityMeasure (p i)]
+    (hjoint : μ.map Y = Measure.pi p)
+    (κ : Fin n → Kernel E ℝ) [∀ i, IsMarkovKernel (κ i)]
+    (ν : Measure ℝ) [IsProbabilityMeasure ν] (hmean : ∀ i, (p i).bind (κ i) = ν)
+    (a b : ℝ) (hab : a < b)
+    (hcompact : ∀ i, ∀ᵐ z ∂p i, ∀ᵐ x ∂κ i z, x ∈ Icc a b)
+    (t : ℝ) (ht : 0 ≤ t) :
+    μ.real {z | t ≤ w1 ν (empirical κ (Y z))}
+      ≤ 2 * exp (-2 * n * t^2 / (b-a)^2) := by
+  let A : Set (Fin n → E) := {w | t ≤ w1 ν (empirical κ w)}
+  have hm := Measure.le_map_apply (μ := μ) hY.aemeasurable A
+  rw [hjoint] at hm
+  have hpre : μ.real (Y ⁻¹' A) ≤ (Measure.pi p).real A :=
+    ENNReal.toReal_mono (measure_ne_top _ _) hm
+  exact hpre.trans (sharp_w1_hoeffding hn p κ ν hmean a b hab hcompact t ht)
+
+end CompactRandomMeasures
+
+namespace MO433629Dependent
+open MeasureTheory Set MO433629W1CDF
+open scoped ENNReal BigOperators
+
+/-- The hidden variable is a fair coin, realized as zero or one on the real line. -/
+noncomputable def coin : Measure ℝ :=
+  (2 : ℝ≥0∞)⁻¹ • (Measure.dirac 0 + Measure.dirac 1)
+
+instance : IsProbabilityMeasure coin := by
+  refine ⟨?_⟩
+  norm_num [coin, Measure.smul_apply, Measure.add_apply, smul_eq_mul,
+    ← one_add_one_eq_two, ENNReal.inv_mul_cancel]
+  rw [← two_mul]
+  exact ENNReal.mul_inv_cancel (by norm_num) (by simp)
+
+/-- Both reported measures use the same outcome. -/
+noncomputable def draw (_ : Fin 2) (x : ℝ) : Measure ℝ := Measure.dirac x
+
+theorem common_mean (i : Fin 2) : coin.bind (draw i) = coin := Measure.bind_dirac
+
+theorem draw_measurable (i : Fin 2) : Measurable (draw i) := Measure.measurable_dirac
+
+theorem endpoints : ∀ᵐ x ∂coin, x = 0 ∨ x = 1 := by
+  unfold coin
+  apply Measure.ae_smul_measure
+  rw [ae_add_measure_iff]
+  simp [ae_dirac_eq]
+
+theorem supported (i : Fin 2) : ∀ᵐ x ∂coin, ∀ᵐ z ∂draw i x, z ∈ Icc 0 1 := by
+  filter_upwards [endpoints] with x hx
+  rcases hx with rfl | rfl <;> simp [draw, ae_dirac_eq]
+
+noncomputable def average (x : ℝ) : Measure ℝ :=
+  (2 : ℝ≥0∞)⁻¹ • ∑ i : Fin 2, draw i x
+
+theorem average_eq (x : ℝ) : average x = Measure.dirac x := by
+  rw [average, Fin.sum_univ_two]
+  change (2 : ℝ≥0∞)⁻¹ • (Measure.dirac x + Measure.dirac x) = _
+  rw [← two_smul ℝ≥0∞ (Measure.dirac x), smul_smul, ENNReal.inv_mul_cancel (by norm_num) (by simp), one_smul]
+
+theorem coin_integral (φ : ℝ → ℝ) : (∫ x, φ x ∂coin) = (φ 0 + φ 1)/2 := by
+  rw [coin, integral_smul_measure, integral_add_measure (integrable_dirac (by simp))
+    (integrable_dirac (by simp))]
+  simp [integral_dirac, smul_eq_mul]
+  ring
+
+theorem test_at_endpoint (φ : ℝ → ℝ) (hφ : LipschitzWith 1 φ) (x : ℝ) (hx : x = 0 ∨ x = 1) :
+    |(∫ t, φ t ∂coin) - ∫ t, φ t ∂average x| ≤ 1/2 := by
+  rw [coin_integral, average_eq, integral_dirac]
+  have h : |φ 0 - φ 1| ≤ 1 := by
+    simpa [Real.dist_eq, abs_of_nonpos (show (0:ℝ) - 1 ≤ 0 by norm_num)] using hφ.dist_le_mul (0:ℝ) 1
+  rw [abs_le] at h ⊢
+  rcases hx with rfl | rfl <;> constructor <;> linarith
+
+theorem distance_at_endpoint (x : ℝ) (hx : x = 0 ∨ x = 1) : w1 coin (average x) = 1/2 := by
+  let tests := {z : ℝ | ∃ φ : ℝ → ℝ, LipschitzWith 1 φ ∧
+    z = |(∫ t, φ t ∂coin) - ∫ t, φ t ∂average x|}
+  have hu : (1/2 : ℝ) ∈ upperBounds tests := by
+    intro z hz
+    obtain ⟨φ,hφ,rfl⟩ := hz
+    exact test_at_endpoint φ hφ x hx
+  have hm : (1/2 : ℝ) ∈ tests := by
+    refine ⟨id, LipschitzWith.id, ?_⟩
+    rw [coin_integral, average_eq, integral_dirac]
+    rcases hx with rfl | rfl <;> norm_num
+  exact le_antisymm (csSup_le ⟨_,hm⟩ hu) (le_csSup ⟨_,hu⟩ hm)
+
+theorem event_probability :
+    coin.real {x | (1/2 : ℝ) ≤ w1 coin (average x)} = 1 := by
+  calc
+    _ = coin.real Set.univ := by
+      apply measureReal_congr
+      filter_upwards [endpoints] with x hx
+      apply propext
+      change ((1/2 : ℝ) ≤ w1 coin (average x)) ↔ True
+      simp [distance_at_endpoint x hx]
+    _ = 1 := probReal_univ
+
+/-- The proposed right-hand side with n=2, t=1/2, and endpoints 0 and 1 is 2/e. -/
+theorem violates_literal_bound :
+    2 * Real.exp (-2 * 2 * (1/2 : ℝ)^2 / (1-0)^2) <
+      coin.real {x | (1/2 : ℝ) ≤ w1 coin (average x)} := by
+  rw [event_probability]
+  norm_num
+  rw [Real.exp_neg, ← div_eq_mul_inv, div_lt_one (Real.exp_pos _)]
+  linarith [Real.add_one_lt_exp (show (1:ℝ) ≠ 0 by norm_num)]
+
+end MO433629Dependent
 
 theorem OMA.solution : type_of% @OMA.S_mo_433629.main := by
   intro Ω _ n p _ κ _ ν _ a b t hn hab ht hmean hsupport

@@ -1,0 +1,16 @@
+/workspace/scratch/public-artifact-audits/20261128T045035Z-helper-lc1dfdef/helper_audit.lean:30:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/public-artifact-audits/20261128T045035Z-helper-lc1dfdef/helper_audit.lean:97:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/public-artifact-audits/20261128T045035Z-helper-lc1dfdef/helper_audit.lean:105:35: warning: Try `simp at hP0` instead of `simpa using hP0`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/workspace/scratch/public-artifact-audits/20261128T045035Z-helper-lc1dfdef/helper_audit.lean:106:35: warning: Try `simp at hQ0` instead of `simpa using hQ0`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Green28Rational.rational_fair_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green28Rational.rational_normalized_fair_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green28Rational.real_rational_fair_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green28Rational.real_one_rational_fair_factors' depends on axioms: [propext, Classical.choice, Quot.sound]

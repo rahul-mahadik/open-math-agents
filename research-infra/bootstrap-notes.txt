@@ -1,0 +1,48 @@
+Pinned bootstrap/prewarm
+-----------------------
+bootstrap.py inspects the existing checkout and installed binaries by default.
+It performs no network requests, downloads, source builds, installs, auth changes,
+repository clones, or snapshots in ordinary status mode:
+
+  python3 bootstrap.py
+  python3 bootstrap.py --probe-cache
+
+The explicit read-only --probe-cache flag checks the documented cache endpoint.
+A proxy CONNECT403 is recorded distinctly from an ordinary endpoint403: a root
+listing refusal does not prove that a cache artifact is inaccessible. Cache get
+is permitted only after a real unsigned artifact URL passes HEAD successfully:
+
+  python3 bootstrap.py --run --cache-artifact-url https://lakecache.blob.core.windows.net/mathlib4-master/KNOWN_ARTIFACT_PATH
+
+No artifact path is guessed or claimed valid by this kit. The URL must have no
+credentials, query string, or fragment. A blocked/unverified cache probe never
+causes a giant cache-get retry loop or an implicit source build.
+
+Source builds require explicit choice, and --run is still mandatory:
+
+  python3 bootstrap.py --run --source-build Mathlib.Algebra.Group.Pointwise.Finset.Basic
+  python3 bootstrap.py --run --full-source-build --timeout 7200
+
+The full-source option builds Mathlib, FormalConjecturesUtil and
+FormalConjecturesForMathlib, the shared libraries used by full proof checks.
+It does not silently compile every conjecture in the repository.
+
+The original FC/catalog pin, exact Lean toolchain, original Mathlib commit and
+all existing dependency commits are checked before any command can run. Missing
+dependencies or raw lean/lake/leantar binaries block execution; no elan wrapper
+is invoked to download them. Build commands use the already-installed pinned
+Lake binary. Existing proxy, TLS trust and other environment settings are kept.
+
+The script uses the same per-FC advisory lock as check_proof.py, and checks for
+direct external Lake/Lean writers before starting and again after obtaining the
+lock. A busy checkout blocks the run; no other process is stopped. Direct builds
+do not honor that lock, so do not start one concurrently after the readiness
+check. Status mode is safe while a source prewarm is already running. The kit
+does not snapshot a live build tree.
+
+Explicit run attempts preserve a concise report and build log in unique runs/
+directories. Timeouts terminate only the launched command's process group. No
+credentials or full external process arguments are written into status output.
+For a fresh machine missing dependencies, review and perform the official
+join.txt setup separately; this script deliberately does not install or change
+authentication on your behalf.

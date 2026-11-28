@@ -1,0 +1,23 @@
+Checked supporting research artifacts
+
+These files contain supporting lemmas, special cases, conditional reductions,
+and a statement diagnostic. No original open conjecture is claimed solved.
+
+- Green39: deterministic repair/greedy lemmas and exact fixed-template counts.
+- Green28: rational fair-factor cases and a thin-factor exclusion whose first
+  fractional coefficient is specifically at degree one. The unrestricted
+  real-coefficient case remains open.
+- Security LP: the old binary-dimension output promise is impossible; an
+  already-pending corrected reduction supplies the repair route. This does
+  not refute the security-game conjecture.
+- Benford: the submitted reduction proves the cosine formula and both
+  individual irrationalities, leaving mixed nonresonance and the analytic
+  criterion. PR19627 full CI is pending; its narrow exact-definition audit
+  passed. https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/19627
+- Argmax: deterministic two-sided survival transport and profile-shift lemmas;
+  the original Brownian/random-walk probability estimates are not proved.
+
+Use the exact Lean v4.33.1 and pinned Mathlib described in research-infra.
+Named axioms audits use only propext, Classical.choice and Quot.sound.
+The copied recurrence definitions in narrow check files are explicitly marked;
+helper verification is distinct from full target acceptance by the site.

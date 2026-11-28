@@ -1,0 +1,22 @@
+/workspace/scratch/public-artifact-audits/20261128T045129Z-helper-th59z9cx/helper_audit.lean:13:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/public-artifact-audits/20261128T045129Z-helper-th59z9cx/helper_audit.lean:116:38: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP.coeff_natDegree, hq0, mul_one] at htwo
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Green28ThinFactor.no_thin_factor_with_fractional_linear_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Green28ThinFactor.eval_one_gt_three_of_fractional_linear_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Green28ThinFactor.product_eval_one_gt_nine_of_fractional_linear_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Green28ThinFactor.product_support_card_ge_ten_of_fractional_linear_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

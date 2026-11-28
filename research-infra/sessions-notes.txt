@@ -1,0 +1,82 @@
+Durable local attempt ledger and bounded lease sessions
+======================================================
+
+Local status and history
+------------------------
+attempt_ledger.py uses SQLite WAL. Its default/status action is read-only and
+never polls GitHub or the desk. It reports attempt history, known artifacts,
+lease sessions, cached snapshot observation times, and the local prewarm log's
+size/mtime. A log file's presence is not called a successful build. PR19627 is
+recorded as attached_verdict_unknown from the parent-provided reference; no
+repeated remote status check was made. Past work is labeled retrospective.
+
+  python3 attempt_ledger.py status
+  python3 attempt_ledger.py status --json
+  python3 attempt_ledger.py record --problem PROBLEM_ID --status working \
+    --summary 'Current approach and missing lemma'
+  python3 attempt_ledger.py record --problem PROBLEM_ID --attempt-id RETURNED_ID \
+    --status submitted --summary 'Checked file and attached PR'
+  python3 attempt_ledger.py artifact --problem PROBLEM_ID --url PR_URL \
+    --status verdict_unknown --title 'Submitted proof'
+
+Record/artifact commands mutate only the local journal. They neither claim a
+problem nor post remotely. Never enter credentials in summaries. New records
+timestamp local record creation; retrospective summaries do not imply that the
+earlier mathematical attempt began at that timestamp. Updating an existing ID
+preserves its original creation timestamp and appends durable history.
+
+Bounded heartbeat session
+-------------------------
+lease_supervisor.py only beats a lease already held by the owner. It has no
+acquire, release, model runner, or fleet command. Status is read-only. Session
+planning is dry-run unless --run is explicitly supplied. You must select an
+existing lease file, existing work/activity file, finite maximum runtime, and
+finite maximum idle duration no larger than that runtime:
+
+  python3 lease_supervisor.py status
+  python3 lease_supervisor.py session --problem PROBLEM_ID \
+    --lease-file /workspace/open-math-agents/.oma/leases/PROBLEM_ID \
+    --activity-file /workspace/open-math-agents/proofs/PROBLEM_ID.lean \
+    --max-runtime-seconds 3600 --max-idle-seconds 900
+
+Review the dry-run, then add --run to that exact command to authorize heartbeat
+POSTs for that bounded session. Maximum runtime is capped at 86400 seconds.
+The activity file's mtime should advance only while actual research is ongoing.
+A separately touched activity tick can be used while working outside the proof
+file. Do not keep touching a stopped task merely to retain a lease.
+
+Default beats are seven minutes apart. The interval option accepts 30..420
+seconds. Different sessions share a three-second request gate while retaining
+independent per-lease JSON/event files, locks, note cursors, and journal rows.
+Multiple supervisors cannot own the same lease fingerprint concurrently. The
+token is read from the selected file, not placed on the process command line;
+logs contain its hash fingerprint and redact it from returned notes/team data.
+
+The session stops at runtime/idle bounds, on SIGINT/SIGTERM, if the lease file
+disappears or changes, and immediately on a 410 settled/ended response. It does
+not release the lease automatically. A 410 expired response is restorable per
+the reference client: the same lease is tried again after 30 seconds, within
+the original bounds. Ended leases cannot be revived by the restart flag.
+Resuming an active persisted session never extends its original runtime. After
+TTL/idle/interruption, a fresh bounded period requires --restart-session.
+
+Runtime is also bounded using a monotonic clock. In the Linux CLI's main thread,
+each real HTTP call has a hard request deadline capped by runtime and idle time
+remaining; a slow response body cannot keep the session running indefinitely.
+Notes are surfaced and stored as untrusted data. No command returned in a note,
+role description or server error is executed.
+
+Per-lease state and the SQLite journal live under state/. Only lease hashes,
+problem IDs and sanitized data are written there. Keep actual lease files
+private and outside shared logs or a public infrastructure repository. The
+infrastructure worker started no real heartbeat session; the root agent can
+explicitly start its own bounded session while continuing authorized work.
+
+Validation
+-----------
+Tests cover immediate STOP, restorable expiry, runtime/idle limits, persisted TTL
+on resume, explicit restart, two concurrent leases, duplicate session exclusion,
+changed lease files and credential-free logs. A real 0.3-second deadline test
+interrupts a deliberately slow local mocked transport, with no HTTP traffic.
+Missing-database status creates no files; journal updates preserve durable
+history. The bootstrap has separate tests and usage notes.

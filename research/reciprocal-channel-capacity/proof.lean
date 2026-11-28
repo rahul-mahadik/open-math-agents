@@ -33,8 +33,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.GCongr
-import Lean.Elab.Tactic.NormCast
-import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Order
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Analysis.Calculus.ImplicitFunction.Bivariate
 import Mathlib.Analysis.Calculus.Deriv.MeanValue

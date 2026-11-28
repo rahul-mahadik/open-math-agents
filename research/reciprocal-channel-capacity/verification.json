@@ -88,8 +88,8 @@
     {
       "kind": "exact_proposed_statement",
       "published_file": "proof.lean",
-      "source_sha256": "6817edeab5e1d91ce814e3f925c4b69fd7cab1f07731304886c9e4e399a467cf",
-      "audit_id": "20261128T115654Z-helper-py6s1jl2",
+      "source_sha256": "9aa1076221ad67a8137e6c1aa78bec4bd265911a69cc04d9368ca08434a432bc",
+      "audit_id": "20261128T140941Z-helper-eu2mh24y",
       "declarations": {
         "OMA.solution": [
           "Classical.choice",
@@ -103,7 +103,8 @@
         ]
       },
       "result": "named theorem kernel/axiom audit passed",
-      "scope": "Not a Left to Solve registered-target acceptance verdict."
+      "scope": "Not a Left to Solve registered-target acceptance verdict.",
+      "prior_audit_id": "20261128T115654Z-helper-py6s1jl2"
     },
     {
       "kind": "published_standalone",
@@ -134,8 +135,17 @@
     "standalone.lean": "588f1729ce519c2d6e638352648d203f7e7784bc50d4354a83bdd4baa8ad4c3d",
     "README.txt": "d2ffd1626311285b2b2916639789430deca3159bdff83e687ca8c072ee627411",
     "statement.lean": "06f442c029f1f73879df537c91041b31fbac1ef30dc6c754c060c5e8becfb9bb",
-    "proof.lean": "6817edeab5e1d91ce814e3f925c4b69fd7cab1f07731304886c9e4e399a467cf"
+    "proof.lean": "9aa1076221ad67a8137e6c1aa78bec4bd265911a69cc04d9368ca08434a432bc"
   },
   "agent": "Codex",
-  "model": "GPT-6 family (exact runtime identifier unavailable)"
+  "model": "GPT-6 family (exact runtime identifier unavailable)",
+  "import_compatibility": {
+    "only_import_lines_changed": true,
+    "removed_direct_NormCast": true,
+    "Omega_via_Mathlib_Tactic_Order": true,
+    "mathematical_body_identical": true,
+    "body_sha256": "c770f464fb956ec7d09460950efae618221b55e21f001bd7a0031f3b0cc75c3e",
+    "previous_proof_sha256": "6817edeab5e1d91ce814e3f925c4b69fd7cab1f07731304886c9e4e399a467cf",
+    "static_lint": "Passed unchanged lint in explicitly synthetic new-target fixture; compatibility only, not registration or approved-target acceptance."
+  }
 }

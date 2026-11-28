@@ -1,0 +1,58 @@
+{
+  "status": "COMPLETE CHECKED CANDIDATE FOR EXPLICIT K=N-1 REGIME; PROPOSED STATEMENT REVIEW AND ORIGINAL TARGET ACCEPTANCE PENDING",
+  "source": "https://mathoverflow.net/questions/248118",
+  "finite_claim": "Arbitrary n\u22121-wise uniform n-block, independent uniform padding to m>=n and uniform permutation: TV<=1/2 sqrt((a\u22121)/choose(m,n)).",
+  "asymptotic_claim": "For m=n\u00b2 and a_n<=exp(Cn), actual output TV is negligible: for every naturald, n^d*TV tends0.",
+  "not_claimed": "No characterization of all smallerk, no optimal padding bounds, no original-target checker acceptance.",
+  "pins": {
+    "lean": "v4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "audit_id": "20261128T132902Z-helper-uf8b3bcq",
+  "audit_result": "helpers_verified",
+  "audit_scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked.",
+  "declaration_axioms": {
+    "ShuffleChiSquare.chi_square_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ShuffleChiSquare.chi_square_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ShuffleChiSquare.total_variation_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ShuffleComplete.mass_total_variation_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ShuffleComplete.padded_shuffle_probability_and_tv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ShuffleComplete.exponential_alphabet_negligible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "file_hashes": {
+    "standalone.lean": "8e84b3808a8e05a858eda07b4c11a5a4558e0a7039ab46021feb337be5cc6f57",
+    "README.txt": "7540120457b913abf780a5709c8447279e37015b526b1da8250364a110e912e4"
+  },
+  "model_review": {
+    "result": "PASS",
+    "scope": "Source quantifiers/selected regime, arbitrary input order, exact probability mass, uniform padding and permutation, normalization, actual TV, boundary cases and closed limit. Root contributed generic CS/growth helpers; other agents supplied probability-model/variance assembly.",
+    "sha256": "b5c1412ac33707935c1784faca55c6b82f13d664c7c6edf17b261cd9b364e290"
+  },
+  "registry": "Existing catalog question, no approved statement or statement PR found. Proposed one-file statement PR first, linked complete proof, ordinary proof PR after human statement approval.",
+  "novelty": "Classical U-statistic/CS ingredients credited. No earlier exact complete derivation located in bounded source/public-proof search; not a priority guarantee."
+}

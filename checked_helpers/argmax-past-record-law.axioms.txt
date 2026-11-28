@@ -1,0 +1,5 @@
+'ArgmaxPastRecord.prefix_sum_reversed_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxPastRecord.positive_reversed_prefixes_iff_past_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxPastRecord.reversed_drifted_unit_increments_hasLaw_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxPastRecord.measurableSet_positive_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxPastRecord.past_record_probability' depends on axioms: [propext, Classical.choice, Quot.sound]

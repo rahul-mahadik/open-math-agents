@@ -1,0 +1,2 @@
+'ArgmaxRecordDeterministic.strict_global_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxRecordDeterministic.maximizer_eq_record' depends on axioms: [propext, Classical.choice, Quot.sound]

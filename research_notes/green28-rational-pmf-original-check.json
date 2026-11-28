@@ -1,0 +1,42 @@
+{
+  "scope": "Actual original MO339137 and Green28 imports. One rational finite marginal plus a uniform independent sum implies both marginals uniform. The unrestricted irrational case remains open.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/original-import-sources/green28-rational-pmf-original.lean",
+    "source_sha256": "2667a23f2b655fb008a7161015bfebc3ceedebcb072dd361761d51ce3793d208",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:43:01.583790+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 7.927,
+    "finished_utc": "2026-11-28T06:43:09.511194+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "Green28Rational.rational_fair_factors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Green28Rational.real_rational_fair_factors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Green28Rational.real_one_rational_fair_factors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.MO339137.one_rational_marginal_uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Actual pre-Brownian weak Markov and original full-arm independence give the exact three-event probability factorization. The complete argmax atom inequality is separate.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/argmax-record-event-factorization.lean",
+    "source_sha256": "c3654ffafee214c5aa4d6130a1364ef55773316f151ad9da819fba78be6d2017",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 240,
+    "started_utc": "2026-11-28T06:50:36.977627+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 4.855,
+    "finished_utc": "2026-11-28T06:50:41.832510+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "ArgmaxRecordFactorization.measurableSet_past_record_path": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxRecordFactorization.measurableSet_strict_future_path": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxRecordFactorization.measurableSet_weak_survival_path": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxRecordFactorization.past_record_strict_future_factorization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxRecordFactorization.two_arm_record_event_factorization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

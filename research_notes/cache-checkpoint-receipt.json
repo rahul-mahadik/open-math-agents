@@ -1,0 +1,44 @@
+{
+  "scope": "Local complete pinned Lean/Mathlib/FC cache checkpoint. Not a portable source kit and not a proof of any conjecture. Full restore compilation has not been tested.",
+  "archive": "/workspace/checkpoints/lean-cache-20261128.tar.zst",
+  "bytes": 3456170259,
+  "sha256": "a619e19c85df46d6d32c1dbcba25c9c8f0d48cb72bd5b0ade579ca1cd0af64df",
+  "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "source_inventory": {
+    "inventory_sha256": "876a295d169542ffd9aa65d2a43f464c0af71fc3283dfa0c10857743fae96e4b",
+    "payload_bytes": 17345047198,
+    "allocated_bytes": 17859981312,
+    "entry_count": 183620,
+    "errors": [],
+    "external_symlinks": []
+  },
+  "archive_members": 183622,
+  "critical_members_present": [
+    "CHECKPOINT.json",
+    "SOURCE-MANIFEST.json",
+    "formal-conjectures/lean-toolchain",
+    "formal-conjectures/lake-manifest.json",
+    "formal-conjectures/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean",
+    "formal-conjectures/.lake/build/lib/lean/FormalConjectures/OEIS/87455.olean",
+    "formal-conjectures/.lake/build/lib/lean/FormalConjectures/Mathoverflow/339137.olean",
+    "formal-conjectures/.lake/build/lib/lean/FormalConjectures/Paper/CatchUpConjecture.olean",
+    ".elan/bin/lean"
+  ],
+  "checks": {
+    "capture_exit": 0,
+    "before_after_inventory_unchanged": true,
+    "sha256sum_check": true,
+    "zstd_test": true,
+    "full_tar_listing": true,
+    "full_extraction_and_restore_compile": false
+  },
+  "source_build": "8993 jobs completed; needed original target modules compiled separately afterward.",
+  "compressed_cap_bytes": 8589934592,
+  "reserve_bytes": 2147483648
+}

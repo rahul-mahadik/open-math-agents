@@ -1,0 +1,7 @@
+'ArgmaxNegativeWalkSurvival.exists_uniform_negative_walk_survival' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArgmaxStrictSurvival.sampled_weak_strict_survival_real_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxStrictSurvival.exists_uniform_strict_negative_walk_survival' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

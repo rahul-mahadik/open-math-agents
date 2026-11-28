@@ -1,0 +1,37 @@
+{
+  "scope": "Uniform positive strict negative survival probability at every positive integer, for all actual pre-Brownian versions. This combines the checked barrier bound and countable non-atomicity; no argmax bound asserted.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/argmax-strict-negative-walk-survival.lean",
+    "source_sha256": "7383ad9ff8481400672d4386d375429848b76933519bdbbd842f6aad1bacb590",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:47:59.245434+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 4.83,
+    "finished_utc": "2026-11-28T06:48:04.075824+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "ArgmaxNegativeWalkSurvival.exists_uniform_negative_walk_survival": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxStrictSurvival.sampled_weak_strict_survival_real_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxStrictSurvival.exists_uniform_strict_negative_walk_survival": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

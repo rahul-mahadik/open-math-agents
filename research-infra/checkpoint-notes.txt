@@ -8,19 +8,36 @@ It includes the entire FC tree, hidden .lake/packages and dependency build
 directories, the entire selected .elan tree, and the download cache if present.
 Directory symlinks are not followed silently; external dependencies block a plan.
 
-Current read-only estimate (2026-11-28, while the source warm was still active):
-135875 entries, about 12.96 GB unique payload. A conservative tar/PAX/manifest and
-compression-expansion budget was 13.68 GB; with a 2 GiB reserve it required 15.83 GB
-free, versus 16.53 GB then available. That is only about 707 MB excess headroom.
-It is an estimate from a changing tree, not a captured checkpoint. Further build
-growth both consumes disk and enlarges the archive budget. Remeasure after the
-warm stops. Actual zstd output should often be smaller, but the guard assumes
-no compression savings and does not promise a compression ratio.
+Verified local capture (2026-11-28)
+---------------------------------
+The shared pinned source build completed successfully: 8993 jobs. The needed
+original target modules were compiled separately afterward. On x86_64 Linux,
+the guarded capture then completed with exit 0 and unchanged before/after source
+inventories: 183620 entries, 17345047198 bytes of unique payload. It used the
+explicit 8 GiB compressed-output cap and 2 GiB free-space reserve.
+
+  Archive: /workspace/checkpoints/lean-cache-20261128.tar.zst
+  Size: 3456170259 bytes (about 3.22 GiB)
+  SHA256: a619e19c85df46d6d32c1dbcba25c9c8f0d48cb72bd5b0ade579ca1cd0af64df
+
+sha256sum -c, zstd -t, and a full tar listing passed. The archive contains 183622
+members, including CHECKPOINT.json, SOURCE-MANIFEST.json, Mathlib.olean, the three
+original target module oleans, and .elan/bin/lean. No full extraction or restored
+compilation has been tested. The archive is local only and excluded from the
+portable source kit. The public source tree includes the concise sanitized
+receipt at research_notes/cache-checkpoint-receipt.json.
+
+The captured pins remain FC 9097e2f90e66d2f6244209cb1c07f7120d17ec53,
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, and
+leanprover/lean4:v4.33.1. The separate read-only upstream triage checkout is
+b82df58d7394a6209a7b770e08599c6aa30ca299; it does not change those cache pins.
+For a later capture, remeasure the current tree and free disk space. This result
+does not promise the same compression ratio or space budget for a changed tree.
 
 GNU tar, zstd, pigz/gzip and xz are installed. The prepared recipe uses zstd
 level 3 with 2 threads: fast, modest memory, with no extra uncompressed archive
-spool. Source prewarming should remain the only writer until it finishes; no
-capture was attempted while PID 71023/its Lean children were active.
+spool. The completed capture ran after source prewarming and the original-module
+builds stopped. No capture ran while PID 71023 or its Lean children were active.
 
 Status now
 ----------
@@ -61,8 +78,8 @@ Review the plan, then execute the authorized local capture once writers stop:
 That recipe is the mutating operation. It runs tar|zstd, checks the plan again,
 finalizes without overwriting an existing file, and writes archive.sha256. The
 archive contains all source roots plus CHECKPOINT.json and SOURCE-MANIFEST.json.
-No real cache-capture recipe was executed during development/tests of this tool.
-The file-cap regression test compresses only a tiny synthetic payload.
+The capture recorded above used this guarded recipe. The file-cap regression
+test separately compresses only a tiny synthetic payload.
 
 
 Optional bounded compressed-output attempt

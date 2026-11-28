@@ -1,0 +1,42 @@
+{
+  "scope": "Actual original CatchUp import; a parity-only GE repair fails, not the interval conjecture.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/original-import-sources/catchup-even-pair-counterexample-original.lean",
+    "source_sha256": "41709061151b33e41ce0e46d2571771db443e990d36c0dde415ecbd84030beaa",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:37:44.614517+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 13.571,
+    "finished_utc": "2026-11-28T06:37:58.186792+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "CatchUpCertificate.check_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.five_even_pair_counterexample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.all_starts_even": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.external_GE_even_starts_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

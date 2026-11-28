@@ -117,8 +117,8 @@ Formal gaps and scope
   nor H2 has been submitted as proved.
 - The uniform finite barrier and positive sampled nonpositive-path probability
   r_d>0 are now checked in checked_helpers/argmax-negative-walk-survival.lean.
-- Remaining discrete formal tasks: the record/argmax comparison using past,
-  future and opposite-branch independence; weighted Sparre–Andersen/Wiener–Hopf
+- Remaining discrete formal tasks: profile and signed-tail assembly from the
+  now-checked atom comparison; weighted Sparre–Andersen/Wiener–Hopf
   identity (or its finite coefficient form); elementary coefficient bounds;
   countable disjoint-event summation and integer-threshold comparisons.
 - Continuous formal tasks: existence/uniqueness and distribution of the
@@ -130,3 +130,19 @@ Formal gaps and scope
 - A pathwise bounded distance between sampled and continuous maximizers is
   unavailable. Scaling a>1 alone worsens the negative signed tail; the shift
   must control both directions. No simpler direct order was established.
+
+Further checked bridges in the same research pass
+- Countable Gaussian non-atomicity identifies weak and strict sampled survival.
+  Combined with the barrier proof, strict sampled negative survival has a
+  uniformly positive probability for every pre-Brownian version.
+- Finite reversed increments identify past-record probability with canonical
+  positive-prefix survival, including the vacuous n=0 case.
+- The actual Brownian weak Markov and full-arm independence APIs factor the
+  past-record/future/opposite-arm intersection into all three probabilities.
+- Integer arithmetic proves these event bounds force any maximizer to equal
+  the record time. The actual positive atom bound r_d^2*p_n <= P(D=n), n>0,
+  is now assembled and kernel checked in argmax-atom-lower-bound.lean.
+- The zero-total rotation theorem gives the unique positive-proper-prefix cut
+  under distinct proper-prefix sums. The minimum-average-block/cycle counting
+  bijection and its Gaussian integration are still unformalized.
+See the frozen-source *-check.json receipts and separate record/upper plans.

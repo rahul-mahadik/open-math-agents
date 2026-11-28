@@ -1,0 +1,37 @@
+{
+  "scope": "Actual original CatchUp import; high-deficit special case, not the interval conjecture.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/original-import-sources/catchup-high-deficit-original.lean",
+    "source_sha256": "bf756fc705f64abcd702d1c1f92d8909b33e11d756e71c9263ef46e845940b0c",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:37:58.224748+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 7.801,
+    "finished_utc": "2026-11-28T06:38:06.026089+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "CatchUpHighDeficit.high_deficit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpHighDeficit.high_deficit_subtraction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpHighDeficit.high_deficit_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

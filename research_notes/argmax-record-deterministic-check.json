@@ -1,0 +1,32 @@
+{
+  "scope": "Deterministic integer record/past/future/opposite-arm bounds force any global maximizer to equal the record time. No probability independence or argmax distribution asserted.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/argmax-record-deterministic-clean.lean",
+    "source_sha256": "67c1e001fa6e9729a261eb616114ae291274c86eeaa653268e66541524b0c44b",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:50:05.752280+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 2.878,
+    "finished_utc": "2026-11-28T06:50:08.630844+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "ArgmaxRecordDeterministic.strict_global_record": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxRecordDeterministic.maximizer_eq_record": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

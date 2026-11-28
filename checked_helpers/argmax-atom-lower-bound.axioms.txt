@@ -1,0 +1,1 @@
+'ArgmaxAtomLower.exists_uniform_positive_atom_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,47 @@
+{
+  "scope": "Exact finite past-record probability for every pre-Brownian version equals canonical iid drifted Gaussian strict-positive-prefix survival. No infinite argmax comparison asserted.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/argmax-past-record-law.lean",
+    "source_sha256": "1a052d26176be450dd91ee5b81689302cac8f3b8ac11d96f36ad974eedaefa31",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 240,
+    "started_utc": "2026-11-28T06:48:10.251021+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 3.971,
+    "finished_utc": "2026-11-28T06:48:14.222401+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "ArgmaxPastRecord.prefix_sum_reversed_increments": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxPastRecord.positive_reversed_prefixes_iff_past_record": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxPastRecord.reversed_drifted_unit_increments_hasLaw_pi": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxPastRecord.measurableSet_positive_prefixes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxPastRecord.past_record_probability": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

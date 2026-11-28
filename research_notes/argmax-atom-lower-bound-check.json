@@ -1,0 +1,27 @@
+{
+  "scope": "Actual uniform lower bound r_d squared times finite Gaussian positive survival for the positive sampled argmax atom of any qualifying signed pre-Brownian realization and any a.e. maximizer. No argmax upper bound or full original conjecture asserted.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/argmax-atom-lower-bound.lean",
+    "source_sha256": "67236ce6666dd7b0e79cd26291025b07e83bf8e119d9c7d2e2aac55b4761fcb5",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 300,
+    "started_utc": "2026-11-28T06:54:38.174831+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 5.18,
+    "finished_utc": "2026-11-28T06:54:43.355587+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "ArgmaxAtomLower.exists_uniform_positive_atom_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

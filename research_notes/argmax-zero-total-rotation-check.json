@@ -1,0 +1,32 @@
+{
+  "scope": "Nonempty zero-total list with distinct proper prefix sums has a unique cut index with all proper nonempty rotated prefixes positive. Exact strict-minimum characterization also proved. The Sparre-Andersen counting bijection remains open.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/argmax-zero-total-rotation.lean",
+    "source_sha256": "92919f41de0302025bdf03cc6c8cf25c0d9d7969d2ab8a5aeae4a38b498f4bc2",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:51:40.618713+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 2.808,
+    "finished_utc": "2026-11-28T06:51:43.427010+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "ArgmaxZeroTotalRotation.positive_proper_prefixes_iff_strict_minimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxZeroTotalRotation.existsUnique_rotate_positive_proper_prefixes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

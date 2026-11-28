@@ -1,0 +1,36 @@
+{
+  "scope": "Unchanged full site checker accepted the conditional reduction against the original pinned import and exact type_of% target. Mixed nonresonance and the analytic Benford criterion remain hypotheses. Remote CI/merge verdict is separate.",
+  "job": {
+    "mode": "proof",
+    "source": "/workspace/open-math-agents/reductions/OeisA87455.conjecture.R1.lean",
+    "source_sha256": "17253c71ba8020ee745a629b74cc6f8421b1d895598565fcce73c73a87a4a51a",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 1800,
+    "started_utc": "2026-11-28T06:36:16.879328+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "checker_exit_code": 0,
+    "duration_seconds": 42.771,
+    "finished_utc": "2026-11-28T06:36:59.650456+00:00"
+  },
+  "verdict": {
+    "file": "reductions/OeisA87455.conjecture.R1.lean",
+    "type": "reduction",
+    "problem": "OeisA87455.conjecture.R1",
+    "hypotheses": [
+      "\u2200 q\u2080 q\u2081 q\u2082 : \u211a, q\u2081 \u2260 0 \u2192 q\u2082 \u2260 0 \u2192\n    (q\u2080 : \u211d) + (q\u2081 : \u211d) * Real.logb 10 (Real.sqrt 3) +\n      (q\u2082 : \u211d) * (Real.arctan (Real.sqrt 2) / Real.pi) \u2260 0",
+      "\u2200 (r \u03b8 : \u211d) (s : \u2115 \u2192 \u2124), 0 < r \u2192\n    (\u2200 q\u2080 q\u2081 q\u2082 : \u211a,\n      (q\u2080 : \u211d) + (q\u2081 : \u211d) * Real.logb 10 r +\n        (q\u2082 : \u211d) * (\u03b8 / Real.pi) = 0 \u2192\n        q\u2080 = 0 \u2227 q\u2081 = 0 \u2227 q\u2082 = 0) \u2192\n    (\u2200 n : \u2115, (s n : \u211d) = r ^ n * Real.cos ((n : \u211d) * \u03b8)) \u2192\n    OeisA87455.SatisfiesBenford s"
+    ],
+    "module": "OMAReductions.R_OeisA87455_conjecture_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_OeisA87455_conjecture_R1.main",
+    "imports": "FormalConjectures.OEIS.\u00ab87455\u00bb",
+    "errors": [],
+    "decl": "OeisA87455.conjecture",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMASubmission_135081.lean:10:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n'OMA.R_OeisA87455_conjecture_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+}

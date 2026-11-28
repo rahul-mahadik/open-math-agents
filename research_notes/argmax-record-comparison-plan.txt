@@ -1,0 +1,117 @@
+Argmax record-event comparison plan — read-only design, 2026-11-28 UTC
+No new Lean execution performed during the shared-cache checkpoint.
+Strict-survival source subsequently compiled and passed its six-name axiom audit.
+
+Existing checked inputs
+- Actual pre-Brownian unit-increment vector law, including drift -d.
+- Actual finite survival lower bound L_d e^(-a n)/(n sqrt n), a=d²/2,n≥1.
+- Uniform r_d>0 for sampled negative-drift paths staying≤0 at every positive
+  integer, over every probability-space realization.
+
+Notation and minimal sufficient lower comparison
+Let U,V be independent pre-Brownian half-paths; their common a.e. time-zero
+value is0. Define H+(k)=U(k)-dk and H-(k)=V(k)-dk for k∈N. Let n≥1.
+  E_n = {H+(k)<H+(n) for every0≤k<n} (strict finite past record).
+  F_n = {U(n+m)-U(n)-dm<0 for every integer m≥1} (strict future).
+  L   = {H-(m)≤0 for every integer m≥1} (opposite half never positive).
+The desired bound is
+  P(D=n) ≥ r_d² p_n(d),
+where p_n is the canonical finite iid N(-d,1) positive-prefix survival and
+D is ANY a.e. sampled global maximizer as in the original target.
+
+Full global existence or a.e. global uniqueness need NOT be proved.
+On E_n, H+(n)>H+(0)=0 a.e. On F_n, every future positive-half time has
+height strictly below H+(n). Every earlier nonnegative time is excluded by
+E_n. Every negative time has height≤0 by L, hence is strictly lower too.
+Thus n is the unique maximizer on E_n∩F_n∩L. Intersect the target's a.e.
+maximizer hypothesis and the a.e. zero-at-origin event; D=n follows there.
+This gives an a.e. set inclusion, sufficient for the probability inequality.
+
+First minimal verifiable bridge: weak=strict survival
+For every positive integer m, U(m)-dm has nondegenerate Gaussian law;
+therefore P(U(m)-dm=0)=0. Countable a.e. conjunction gives simultaneous
+nonzero values for all m≥1. Consequently the weak-survival and strict-
+survival events agree a.e. and have identical measure. The existing r_d
+lower bound transfers to strict survival, including the shifted process
+at time n. The standalone six-declaration verified bridge is in
+  checked_helpers/argmax-strict-survival.lean
+It compiled and passed the six-name allowed-axiom audit at
+  probability-audits/20261128T064607Z-helper-96dq6la_. Key APIs:
+  nullSingletonClass_gaussianReal (hv:v≠0)
+  HasLaw.measure_eq (measurableSet_singleton0)
+  ae_iff, ae_all_iff, measure_congr
+  IsPreBrownianReal.hasLaw_eval, gaussianReal_sub_const
+The proof works for arbitrary real d; only r_d positivity needs d>0.
+
+Finite reversed record law
+Let Δ_i=U(i+1)-U(i)-d, indexed by Fin n, and R_i=Δ_(Fin.rev i).
+One can avoid a separate product-measure permutation-invariance proof:
+  (drifted_unit_increments_iIndepFun hU d n).precomp Fin.rev_injective
+gives independence of R; use each existing Gaussian marginal and
+iIndepFun.hasLaw_pi to get the exact canonical πGaussian(-d,1) law.
+This uses existing finite-dimensional law APIs only; no Brownian time-
+reversal theorem is necessary.
+
+The remaining deterministic telescope is
+  sum_{i≤k}R_i = H+(n)-H+(n-(k.val+1)), k:Fin n.
+Apply the checked prefix_sum_drifted_increments lemma with drift0 and
+f(j)=-H+(n-j); on i<n its increment is R_i. Bounded Nat-subtraction
+identities, discharged by omega, identify the summands. As k runs over
+Fin n, n-(k+1) runs over0,...,n-1. Therefore E_n is precisely the strict-
+positive-prefix event of R, and P(E_n)=p_n(d).
+Fin.revPerm / Fin.rev_injective are in Mathlib.Data.Fin.Rev.
+
+Independence factorization: two binary applications suffice
+Do NOT infer joint independence merely from pairwise independence.
+1. IsPreBrownianReal.indepFun_shift hU n makes the entire future process
+   t↦U(n+t)-U(n) independent of the restricted past t∈Iic n.
+   E_n is a finite-coordinate Borel event of that past; F_n is a countable
+   intersection of coordinate inequalities of the future process. Apply
+   IndepFun.measure_inter_preimage_eq_mul, then ENNReal.toReal_mul:
+     P(E_n∩F_n)=P(E_n)P(F_n) ≥ p_n(d)r_d.
+2. The original half-path independence makes the WHOLE U path independent
+   of the WHOLE V path. E_n∩F_n is a countable-coordinate Borel event of
+   U, and L is a countable-coordinate Borel event of V. Apply the same
+   binary formula again:
+     P((E_n∩F_n)∩L)=P(E_n∩F_n)P(L) ≥ p_n(d)r_d².
+No augmented triple-independence theorem is required. All target-space
+events are Borel even though the actual processes are only a.e. measurable;
+the independence APIs apply to measurable target events. HasLaw supplies
+the needed a.e. measurability. Use measureReal_nonneg for product bounds.
+
+After these bridges
+Reflect the two half-path roles to obtain the negative atom comparison.
+For x≥1, let n=ceil x≥1. The event D=-n is contained in D≤-x; combine
+the atom lower bound and checked finite survival lower bound. Since
+n≤x+1 and exp(-a n)≥exp(-a)exp(-a x), this yields the lower complementary
+left-tail part of H1 with an explicit positive d-dependent constant.
+The strict-survival convention and the integer endpoint must remain exact:
+  1-P.real{ω|-x<(Dω:Real)} = P.real{ω|(Dω:Real)≤-x}.
+
+Separate remaining upper task
+The deterministic record event also gives P(D=n)≤p_n(d), but obtaining
+the required uniform right-tail profile still needs the finite survival
+upper estimate (Sparre–Andersen/Wiener–Hopf recurrence or another ballot
+estimate). The probability agent owns its source-only design in parallel.
+The original problem, H1 and H2 remain unproved until their full statements
+compile and pass the exact checker; these plans are not new submissions.
+
+Verified implementation update (after checkpoint)
+- Strict/weak survival: argmax-strict-survival.lean, six named declarations,
+  audit20261128T064607Z-helper-96dq6la_.
+- Reversed finite past record: argmax-past-record-law.lean, five new named
+  declarations, audit20261128T064810Z-helper-5z91j6ue.
+- Actual Brownian past/future/opposite factorization:
+  argmax-record-event-factorization.lean, five named declarations,
+  audit20261128T065036Z-helper-g_xdb5zq.
+All three audits accepted only propext,Classical.choice,Quot.sound. Sources
+are standalone supporting proofs under /workspace/scratch; no original target
+acceptance follows merely from these helper audits. Root is composing the
+uniform positive survival bounds and deterministic maximizer inclusion.
+
+Later checked assembly
+The full positive atom comparison in the notation above now passes a named
+kernel audit: checked_helpers/argmax-atom-lower-bound.lean, receipt
+research_notes/argmax-atom-lower-bound-check.json. It chooses r_d>0 before all
+probability spaces, signed pre-Brownian versions, maximizers and n>0. The
+original argmax conjecture and its upper/continuous estimates remain open.

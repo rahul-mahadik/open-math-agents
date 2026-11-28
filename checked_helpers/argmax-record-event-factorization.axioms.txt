@@ -1,0 +1,9 @@
+'ArgmaxRecordFactorization.measurableSet_past_record_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxRecordFactorization.measurableSet_strict_future_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxRecordFactorization.measurableSet_weak_survival_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxRecordFactorization.past_record_strict_future_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArgmaxRecordFactorization.two_arm_record_event_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

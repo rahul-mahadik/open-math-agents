@@ -1,0 +1,16 @@
+/workspace/scratch/original-import-checks/20261128T064301Z-helper-95n_ncon/helper_audit.lean:44:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/original-import-checks/20261128T064301Z-helper-95n_ncon/helper_audit.lean:111:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/original-import-checks/20261128T064301Z-helper-95n_ncon/helper_audit.lean:119:35: warning: Try `simp at hP0` instead of `simpa using hP0`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/workspace/scratch/original-import-checks/20261128T064301Z-helper-95n_ncon/helper_audit.lean:120:35: warning: Try `simp at hQ0` instead of `simpa using hQ0`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Green28Rational.rational_fair_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green28Rational.real_rational_fair_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green28Rational.real_one_rational_fair_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.MO339137.one_rational_marginal_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

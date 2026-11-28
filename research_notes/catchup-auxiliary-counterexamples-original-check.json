@@ -1,0 +1,47 @@
+{
+  "scope": "Actual original CatchUp import; GE/T2 auxiliary counterexamples, not the interval conjecture.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/original-import-sources/catchup-auxiliary-counterexamples-original.lean",
+    "source_sha256": "e4ee5a514edb06efcbcd75ebbef7e3783f734e28ee715faf65ee3ac0e3430543",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:37:26.448594+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 18.08,
+    "finished_utc": "2026-11-28T06:37:44.529186+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "CatchUpCertificate.check_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.six_pair_counterexample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.five_pair_counterexample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.external_T2_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.external_GE_odd_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

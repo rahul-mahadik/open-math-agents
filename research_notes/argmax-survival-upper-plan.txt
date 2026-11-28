@@ -1,0 +1,199 @@
+ARGMAX DISCRETE SURVIVAL UPPER BOUND: FINITE PROOF PLAN
+2026-11-28 UTC. Mathematical outline, with separately checked supporting lemmas listed below.
+This is not a proof of mo-142880 or a claim that its probability hypotheses
+are kernel-checked. It isolates a concrete remaining probability/combinatorics
+identity and gives explicit constants after that identity.
+
+1. Exact target and normalization
+
+Fix d>0, a=d^2/2. For n>=0 let P_n^d be the finite product measure of n iid
+N(-d,1) increments, indexed by Fin n. For x:Fin n -> Real let W_n(x)=sum_i x_i
+and let A_n(x) mean every nonempty prefix has strictly positive sum:
+  forall k, 0<k -> k<=n -> 0<((List.ofFn x).take k).sum.
+Set q_n(d)=P_n^d.real(A_n). The n=0 event is vacuous, so q_0=1.
+
+Write P_n^0 for centered increments and define
+  u_n(d)=E_{P_n^0}[exp(-d W_n) * 1_{A_n}],
+  h_k(d)=E_{N(0,k)}[exp(-d y) * 1_{y>0}], k>=1,
+  b_0=0, b_k=h_k/k for k>=1.
+All these expectations are finite: on A_n for n>=1, W_n>0 and the weight is
+in (0,1]; the n=0 weight is 1. The same bound holds for h_k's integrand.
+The exact finite Gaussian density tilt already developed by root gives
+  q_n(d)=exp(-a n) u_n(d).
+No asymptotic change of measure is being assumed.
+
+One fully explicit adequate constant is
+  A = 1/(d sqrt(2*pi)), K = 2^(3/2), B = K*A, S = 3*A,
+  C_d = 1 + B*exp(K*S).
+The intended conclusion, including n=0, is
+  q_n(d) <= C_d exp(-d^2 n/2)/(1+n)^(3/2).
+For n>=1 the added 1 in C_d can be omitted. Constants need not be uniform as
+d tends to 0.
+
+2. The central finite identity that is NOT yet formalized
+
+Weighted Sparre-Andersen recurrence, in entirely finite form:
+  u_0=1;
+  for every n>=1,
+    n*u_n = sum_{k=1}^n h_k*u_(n-k)
+          = sum_{k=1}^n k*b_k*u_(n-k).                 (SA)
+No infinite generating function is necessary to state or use this lemma.
+The corresponding familiar generating identity is
+  sum_n u_n z^n = exp(sum_{k>=1} b_k z^k).
+A primary source is Essifi--Peigne--Raschel (2013), Some aspects of
+fluctuations of random walks on R ..., ALEA10,591--607, arXiv1301.5713v2:
+  https://www.idpoisson.fr/peigne/wp-content/uploads/sites/27/2018/11/fluctuation-rev.pdf
+Equation (2.1) in the proof of Theorem1 is the weighted survival identity,
+written with nonpositive prefixes and exp(alpha S_n). Reflect the centered
+Gaussian walk and take alpha=d; zero boundary events have probability0.
+The displayed sketch uses the lattice presentation. The finite combinatorial
+argument below works directly for Gaussian increments and avoids silently
+assuming a separately inspected continuous theorem statement.
+
+3. A precise finite combinatorial route to (SA)
+
+For fixed labeled increments x_i, assume the following genericity:
+  distinct nonempty disjoint subsets B,C of the labels have different averages
+    (sum_{i in B}x_i)/|B| != (sum_{i in C}x_i)/|C|.
+Avoiding all nonempty zero subset sums may also be included for convenience;
+it holds Gaussian-almost-surely, though the bijection itself need not use it.
+This condition is STRONGER than distinct ordinary partial sums. It must not
+be inferred from the already proved positive-total rotation lemma alone.
+
+Finite counting lemma to prove:
+  number of linear orders of the n labeled increments with every prefix sum>0
+  = number of permutations of the labels for which every cycle has positive sum.
+Singleton cycles count. Mathlib's cycleFactorsFinset omits fixed points, so a
+formal encoding must explicitly add singleton cycles, or use a partition into
+nonempty cyclic lists. Treating omitted fixed points as absent would be wrong.
+
+Explicit bijection, requiring only finite minima and list arithmetic:
+(a) Given a permutation in disjoint cycles, for each oriented cycle of length m
+    subtract its own average mu. Its centered total is0. Its m proper starting
+    partial sums S_0,...,S_(m-1) are pairwise distinct: an equality would give
+    equal averages of a proper cycle interval and its disjoint complement.
+    Rotate at their unique minimum. Every PROPER nonempty centered prefix is
+    strictly positive, and its full centered sum is0.
+(b) Sort these canonical cycle blocks by increasing averages. Disjoint-subset
+    genericity makes their averages distinct. Concatenate the blocks.
+(c) Inverse algorithm: for a nonempty word, choose the UNIQUE prefix whose
+    average S_j/j is minimal, cut it off, and recurse on the remaining word.
+    Uniqueness follows because equal prefix averages give equal averages of
+    two disjoint nonempty blocks. Every proper prefix of a chosen block lies
+    strictly above its own mean chord.
+(d) The successive chosen block averages strictly increase. Indeed if the first
+    block has length j and mean mu, any remaining prefix with mean<=mu would
+    make the original prefix of length j+t have average<=mu, contradicting the
+    unique minimum. Conversely, a concatenation of canonical blocks with
+    increasing means has its unique minimum prefix average precisely at the
+    end of its first block: proper prefixes have larger average, and longer
+    prefixes mix the first mean with strictly larger later means. This proves
+    the algorithms invert, without importing any convex-hull machinery.
+(e) All prefixes of a word are positive iff all its greedy block means are
+    positive: the first minimum prefix average is positive iff every original
+    prefix is positive, and later means increase. Conversely positive-mean
+    canonical blocks concatenate to a positive-prefix word.
+
+Additional finite rotation sublemma for (a), now checked separately:
+  a nonempty zero-total list with pairwise distinct S_0,...,S_(m-1) has a unique
+  cyclic rotation with every proper nonempty prefix sum>0.
+Our checked positive-total rotation theorem does NOT assert this zero-total
+version. The new checked_helpers/argmax-zero-total-rotation.lean proves exact
+strict-minimum characterization and the unique cut index r<length under proper
+prefix-sum injectivity. Turning that cut into a canonical cyclic-list function
+and proving rotation equivariance remain part of the later counting bijection.
+
+For iid centered Gaussian increments the genericity exceptions are a finite
+union of null hyperplanes. For nonempty disjoint B,C, their average difference
+is a centered Gaussian of variance 1/|B|+1/|C|>0; hence equality has probability0.
+A nonempty subset sum similarly has variance |B|>0. This requires an actual
+finite law/reindexing/null-event proof in Lean, not a generic-position axiom.
+
+Derive (SA) from the finite counting lemma:
+Multiply the pointwise counting equality by exp(-d*sum_i x_i), invariant under
+all label orders, and integrate. The left side is n!*u_n by iid exchangeability.
+On the right the weight factors over disjoint cycles; independence gives h_k
+for a cycle of size k. Mark the cycle containing label1. If its size is k,
+choose its other labels and cyclic order in
+  binom(n-1,k-1)*(k-1)!
+ways. The remaining weighted permutations contribute (n-k)!*u_(n-k).
+The product of these counts is (n-1)!, so
+  n!*u_n=(n-1)!*sum_{k=1}^n h_k*u_(n-k).
+Divide by (n-1)! to obtain (SA). These are finite sums only.
+
+4. Explicit Gaussian endpoint estimate and mass bound
+
+The checked endpoint law at d=0 identifies W_k with N(0,k). Thus for k>=1,
+  b_k = 1/[k sqrt(2*pi*k)] * integral_0^infinity exp(-d*y-y^2/(2*k)) dy
+      <= 1/[k sqrt(2*pi*k)] * integral_0^infinity exp(-d*y) dy
+      = A*k^(-3/2).
+This proof uses no local-limit or ballot theorem. Equivalently one can apply
+Mills' Gaussian-tail bound to exp(a*k)P(N(-d*k,k)>0)/k.
+For all N, integral comparison gives
+  sum_{k=1}^N k^(-3/2) <= 1+integral_1^infinity t^(-3/2)dt = 3,
+so sum_{k=0}^N b_k<=S=3*A.
+Also, for k>=1, 1+k<=2k gives b_k<=B*w_k, where
+  w_k=(1+k)^(-3/2), B=K*A, K=2^(3/2).
+At k=0, b_0=0<=B*w_0.
+These precise integral/profile/mass inequalities still need assembly/checking;
+they are elementary analytic tasks rather than the main counting obstacle.
+
+5. Finite coefficient assembly and the checked convolution helpers
+
+Define C_0(n)=1 if n=0 and0 otherwise; C_1=b; and
+  C_(m+1)(n)=sum_{i=0}^n C_m(i)*b_(n-i).
+Nonnegativity and b_0=0 imply C_m(n)=0 for m>n. From (SA), purely finite algebra
+then gives
+  u_n=sum_{m=0}^n C_m(n)/m!.
+A clean proof is to show the right side satisfies (SA), with initial value1,
+and use induction in n for uniqueness. For m>=1, multiplying a composition's
+weight by n=sum of its m parts and symmetry among the parts yields
+  n*C_m(n)=m*sum_{k=1}^n k*b_k*C_(m-1)(n-k).
+Substitute and cancel m/m!; no differentiation or infinite-series API is needed.
+This coefficient identity itself is not among our already checked lemmas.
+
+Pure finite convolution bounds, using the partial-mass bound S:
+  sum_{i=0}^N C_m(i)<=S^m;
+  C_m(n)<=m*K^(m-1)*B*S^(m-1)*w_n for m>=1.
+For the mass bound, a triangular double sum is bounded by the rectangular
+product of the two nonnegative partial sums. For the profile bound, if i+j=n,
+then w_i<=K*w_n OR w_j<=K*w_n. The binary convolution inequality gives the
+scalar recurrence c_(m+1)<=K*(c_m*S+B*S^m), c_1<=B. Since K>=1, induction gives
+the displayed m-fold envelope.
+
+Exactly relevant checked file:
+  checked_helpers/argmax-convolution-bound.lean
+namespace ArgmaxConvolution, declarations
+  antidiagonal_sum_fst, antidiagonal_sum_snd,
+  convolution_le_of_profile_split, polynomial_profile_half_bound,
+  polynomial_profile_split, scalar_envelope_induction,
+  scalar_envelope_factorial_sum_le_exp.
+They already prove the binary profile estimate, polynomial profile split, and
+scalar/factorial envelopes. They do not yet state the entire C_m/u_n assembly
+or the probability identity. The finite mass and coefficient wrappers remain.
+
+For n>=1, C_0(n)=0; therefore
+  u_n <= B*w_n*sum_{m=1}^n m*K^(m-1)*S^(m-1)/m!
+      <= B*exp(K*S)*w_n.
+The existing scalar_envelope_factorial_sum_le_exp is tailored to this sum.
+Multiply by exp(-a*n) using the finite Gaussian tilt. Add1 to the constant
+if the final statement includes n=0. This establishes the stated target once
+the listed finite counting/probability/analytic assembly lemmas are checked.
+
+6. Honest completion status / next finite tasks
+
+Already checked: deterministic positive-total rotation (no genericity),
+finite Gaussian endpoint law (all n including0), root's Gaussian density tilt,
+and the seven generic convolution lemmas named above. Root separately owns
+the positive-prefix cyclic lower-bound probability argument; that lower bound
+does not establish (SA) or this upper bound.
+
+Not checked here: rotation-equivariant canonical cycle function; minimum-average block/cycle
+bijection and counting; Gaussian-a.s. genericity plus iid integration of that
+bijection; (SA); Gaussian weighted endpoint upper/mass assembly; finite
+coefficient identity and iterated-convolution wrappers; final survival upper.
+The main genuinely new formal burden is the finite Sparre-Andersen identity.
+No simple replacement by the positive-total rotation lower bound is valid.
+This outline claims mathematical derivation, not a new kernel proof or an
+original-target solution. No lease or desk post was made for this plan. The separate zero-total helper
+has a named kernel audit; the counting bijection and final bound do not.

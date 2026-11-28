@@ -1,0 +1,52 @@
+{
+  "scope": "Actual pre-Brownian sampled drifted paths avoid zero at all positive integers almost surely. Weak and strict negative survival events agree almost surely; no argmax tail estimate asserted.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/argmax-strict-survival.lean",
+    "source_sha256": "ee4749e7549832a9166e3441a8909abc83fa45cb841667af9c1b63fe43fe74ad",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 240,
+    "started_utc": "2026-11-28T06:46:07.266710+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 3.849,
+    "finished_utc": "2026-11-28T06:46:11.116135+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "ArgmaxStrictSurvival.gaussian_hasLaw_ae_ne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxStrictSurvival.weak_strict_survival_ae": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxStrictSurvival.weak_strict_survival_real_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxStrictSurvival.sampled_drifted_values_ae_ne_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxStrictSurvival.sampled_weak_strict_survival_ae": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxStrictSurvival.sampled_weak_strict_survival_real_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

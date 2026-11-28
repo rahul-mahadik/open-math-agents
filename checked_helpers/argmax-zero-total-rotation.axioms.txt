@@ -1,0 +1,6 @@
+'ArgmaxZeroTotalRotation.positive_proper_prefixes_iff_strict_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArgmaxZeroTotalRotation.existsUnique_rotate_positive_proper_prefixes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

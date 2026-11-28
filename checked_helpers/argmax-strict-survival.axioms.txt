@@ -1,0 +1,6 @@
+'ArgmaxStrictSurvival.gaussian_hasLaw_ae_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxStrictSurvival.weak_strict_survival_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxStrictSurvival.weak_strict_survival_real_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxStrictSurvival.sampled_drifted_values_ae_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxStrictSurvival.sampled_weak_strict_survival_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxStrictSurvival.sampled_weak_strict_survival_real_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

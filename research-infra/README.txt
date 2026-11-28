@@ -22,6 +22,7 @@ From /workspace/math-attack-infra:
   python3 lease_supervisor.py status
   python3 bootstrap.py
   python3 checkpoint.py
+  python3 package_workbench.py --root /path/to/workbench --output /path/to/kit.zip
   python3 -m unittest -v test_triage.py test_pending_search.py test_check_proof.py test_bootstrap.py test_sessions.py test_checkpoint.py
 
 Global checker options must precede proof/helper:
@@ -182,8 +183,10 @@ these diagnostic commands themselves do not push or create PRs.
    archive would lose most of Mathlib's compiled dependencies.
 
 3. Reliable GitHub submission access and a full checker.
+   The shared source build completed (8993 jobs), and a complete pinned cache
+   checkpoint was captured locally after all original-import checks passed.
    The earlier missing-fork problem is resolved: real fork pushes and PR19627 /
-   PR20394 creation succeeded. PR20394 passed the unchanged full original-target
+   PR20394 creation succeeded. PR19627 and PR20394 passed the unchanged full original-target
    local checker. Its mathematical scope is conditional; no unconditional
    solution or remote merge/credit verdict is inferred here.
    Use gh auth login if running locally without an authenticated CLI; never
@@ -218,8 +221,8 @@ for the portable kit. Historical raw evidence stays local for diagnosis.
 
 A real helper run audited all nine Green39 finite lemmas. An early unchanged-
 upstream checker invocation preserved the expected lint rejection of a skeleton.
-Later, the root's unchanged full original-target checker accepted the conditional
-MO142880 submission in PR20394. This is distinct from a helper-only audit, and
+Later, the unchanged full original-target checker accepted both conditional
+submissions, MO142880 in PR20394 and Benford in PR19627. This is distinct from a helper-only audit, and
 from an unconditional open-problem solution. The Benford reduction was submitted
 in PR19627. Fork pushes and both PR creations succeeded; remote merge/credit
 verdicts are not inferred from those facts.
@@ -258,8 +261,8 @@ Durable sessions and pinned prewarm
 ----------------------------------
 attempt_ledger.py provides a local SQLite WAL attempt/artifact journal and a
 read-only dashboard over cached facts. PR19627/20394 remote verdicts remain
-unknown in this cache. PR20394's local full-check acceptance is recorded with
-its conditional scope. The dashboard does not poll GitHub. See sessions-notes.txt
+unknown in this cache. Both PRs have local full-check acceptance receipts with
+their conditional scope. The dashboard does not poll GitHub. See sessions-notes.txt
 for explicit record commands and timestamp semantics.
 
 lease_supervisor.py defaults to read-only status or session dry-run. A real
@@ -285,8 +288,11 @@ recipe, and preparation is refused while writers are active. The recipe is execu
 local task. It checks
 source consistency before/after, writes only .partial until those checks pass,
 and produces a final archive SHA256. See checkpoint-notes.txt for exact commands,
-restoration details and the narrow current disk headroom. Development never
-captured the real cache; cap tests use only tiny synthetic compressed data.
+restoration details and disk guards. A complete local capture has now passed
+checksum, zstd integrity and full archive membership checks; its source inventory
+remained unchanged. See research_notes/cache-checkpoint-receipt.json. Full
+restoration compilation remains untested. The automated cap tests use tiny
+synthetic compressed data.
 
 An optional checkpoint --max-archive-gib cap permits a safely bounded compressed-
 output attempt when the conservative uncompressed budget cannot fit. Cap plus
@@ -294,3 +300,12 @@ reserve must fit; successful compression is not assumed. The zstd child enforces
 RLIMIT_FSIZE in exact bytes, and exceeding it leaves only a bounded .partial
 file without finalization. Default conservative behavior and source guards are
 unchanged. See checkpoint-notes.txt.
+
+Portable source packaging
+-------------------------
+package_workbench.py defaults to a read-only plan. Its explicit --run regenerates
+the recursive source manifest and a lean-workbench/-prefixed ZIP after the four
+curated source directories stop changing. It excludes live state, caches and
+checkpoint archives, preserves fixtures and experimental C/JSONL evidence, and
+checks every member hash and ZIP CRC before publishing. The manifest omits its
+own hash; a separate sidecar hashes the entire ZIP.

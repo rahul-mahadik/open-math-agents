@@ -107,10 +107,11 @@ Symmetry and the continuous density identify P(T≤-x)=P(T>x), so the
 complementary left-tail convention agrees as well.
 
 Formal gaps and scope
-- No new probability theorem above has been kernel checked. PR20394 remains
-  conditional and neither H1 nor H2 has been submitted as proved.
-- Discrete formal tasks: finite-dimensional Gaussian density tilt; record
-  reversal/independence; positive r; weighted Sparre–Andersen/Wiener–Hopf
+- Gaussian exponential tilt, finite product tensorization, finite unit-increment
+  laws and the finite actual pre-Brownian positive-values survival identity are
+  now kernel checked in checked_helpers/argmax-brownian-survival-tilt.lean.
+  PR20394 remains conditional; neither H1 nor H2 has been submitted as proved.
+- Remaining discrete formal tasks: record reversal/future independence; positive r; weighted Sparre–Andersen/Wiener–Hopf
   identity (or its finite coefficient form); elementary coefficient bounds;
   countable disjoint-event summation and integer-threshold comparisons.
 - Continuous formal tasks: existence/uniqueness and distribution of the

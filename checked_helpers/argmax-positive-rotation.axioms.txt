@@ -1,0 +1,6 @@
+'ArgmaxPositiveRotation.exists_last_min_on_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxPositiveRotation.sum_take_rotate_no_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxPositiveRotation.sum_take_rotate_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxPositiveRotation.exists_rotate_strictly_positive_prefixes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

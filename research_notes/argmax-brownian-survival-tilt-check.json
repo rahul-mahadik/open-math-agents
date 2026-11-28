@@ -1,0 +1,132 @@
+{
+  "scope": "Finite Brownian survival change of measure; infinite-horizon and argmax tail bounds remain open.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/lean-workbench-public/checked_helpers/argmax-brownian-survival-tilt.lean",
+    "source_sha256": "40858bc9527ed8563a2bc83527580e8c33d304d77e7a73b72356addbeee24b20",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:04:38.627291+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 5.623,
+    "finished_utc": "2026-11-28T06:04:44.250713+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "FiniteProductDensity.pi_eq_withDensity_ofReal_prod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.pdf_real_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.pdf_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.gaussian_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.integral_gaussian_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.integrable_unit_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.prod_unit_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.pi_gaussian_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.integral_pi_gaussian_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.event_pi_gaussian_negative_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.integrable_exp_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.measurableSet_positive_prefixes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.positive_prefixes_negative_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxBrownianIncrements.unit_increment_hasLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxBrownianIncrements.unit_increments_iIndepFun": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxBrownianIncrements.unit_increments_hasLaw_pi": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxBrownianIncrements.drifted_unit_increment_hasLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxBrownianIncrements.drifted_unit_increments_iIndepFun": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxBrownianIncrements.drifted_unit_increments_hasLaw_pi": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxBrownianTilt.prefix_sum_drifted_increments": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxBrownianTilt.positive_drifted_increments_survival": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxBrownianTilt.positive_brownian_values_survival": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

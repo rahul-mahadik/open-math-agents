@@ -35,7 +35,10 @@ and a statement diagnostic. No original open conjecture is claimed solved.
   finite convolution and factorial-weighted scalar bounds are checked too.
   Finite Gaussian product tilt, arbitrary measurable event tilt, and the
   positive-prefix survival tilt are now proved with actual Mathlib measures.
-  The survival generating identity and argmax tail estimates remain open.
+  The actual pre-Brownian unit-increment law and positive sampled-values
+  survival tilt are now checked, uniformly over all probability-space versions.
+  A deterministic positive-rotation lemma is checked; its probability bound
+  is being formalized. The generating identity and argmax tail bounds remain open.
   The original Brownian/random-walk probability estimates are not proved.
   https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/20394
 

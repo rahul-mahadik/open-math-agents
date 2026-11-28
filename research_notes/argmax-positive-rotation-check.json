@@ -1,0 +1,42 @@
+{
+  "scope": "Finite deterministic rotation lemma; probability bound remains separate.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/lean-workbench-public/checked_helpers/argmax-positive-rotation.lean",
+    "source_sha256": "c62b6e750776da017ce5a2ec4e5e6a8cb452a19c3e9339b47611726b92f32629",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:07:32.132111+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 3.927,
+    "finished_utc": "2026-11-28T06:07:36.059015+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "ArgmaxPositiveRotation.exists_last_min_on_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxPositiveRotation.sum_take_rotate_no_wrap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxPositiveRotation.sum_take_rotate_wrap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxPositiveRotation.exists_rotate_strictly_positive_prefixes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

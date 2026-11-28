@@ -1,0 +1,69 @@
+{
+  "status": "COMPLETE CHECKED CANDIDATE DISPROOF; STATEMENT REVIEW/MERGE AND ORIGINAL TARGET ACCEPTANCE PENDING",
+  "source": "https://mathoverflow.net/questions/505921",
+  "exact_target": "Negation of affirmative all-gY,gZ existence statement proposed in PR22108.",
+  "counterexample": "gY=gZ=1; every positivegX fails the required CDF comparison.",
+  "formal_scope": "Fixed product N(1,1) pair; no all-positive-pair formal conclusion claimed.",
+  "proposed_statement_pr": "https://github.com/lefttosolve2/open-math-agents/pull/22108",
+  "proposed_statement_state": "open/unmerged at source refresh",
+  "proposed_statement_blob": "7a3782f05d25c19051f1bf353bd40d1f9837325e",
+  "proposed_statement_source_sha256": "cc5a1b017615ea203bbd433f9b9c5b22e4e3510dccf423a027e4ce5eb47e5781",
+  "pins": {
+    "lean": "v4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "audit_id": "20261128T130826Z-helper-dvbrm8hn",
+  "audit_result": "helpers_verified",
+  "audit_scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked.",
+  "declaration_axioms": {
+    "TanhGaussianComplete.no_dominance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TanhGaussianComplete.disproof_original": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "component_audits": {
+    "Gaussian_expectations": "20261128T130558Z-helper-ybkb5jnt",
+    "actual_Gaussian_small_ball": "20261128T130501Z-helper-oxctg82y",
+    "generic_CDF_order_rigidity": "20261128T130526Z-helper-go10dvul"
+  },
+  "file_hashes": {
+    "standalone.lean": "cfbe84bb3fe1ca11916b5b3472c9c5e0f347bf9f18b54a8b7462cf4617e67c4c",
+    "README.txt": "b537d10d725d497dcc7489d1301b65351a7efc1614ee77c2696b7111a3ac2f70",
+    "statement.lean": "a7992609309583bb5db67edf1dfcb1394e75b607789051b440eb8ea494d0cfb1",
+    "proof.lean": "f02aab3535122039c8a567f2a7f840e2c9634ddba1fe6ada0b780fd5f8de6abb"
+  },
+  "not_claimed": "No official original-target checker acceptance; no proof that all positive gY,gZ pairs fail; no novelty claim for classical symmetry/rigidity ingredients.",
+  "novelty": "No earlier exact negative answer found in bounded primary-source/linked-proof search; not a priority guarantee.",
+  "exact_type_adapter": {
+    "audit_id": "20261128T131026Z-helper-5j1p_umr",
+    "audit_result": "helpers_verified",
+    "audit_scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked.",
+    "declaration_axioms": {
+      "OMA.disproof": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TanhGaussianComplete.disproof_original": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "original_proposed_statement_body_unchanged": true,
+    "statement_import_change": "Only broad Mathlib import replaced by precise imports. Main body is byte-identical to pending PR22108.",
+    "placeholder_independence": "Exact OMA.disproof audit excludes sorryAx; main is used for type extraction only."
+  },
+  "independent_source_integration_review": {
+    "result": "PASS",
+    "sha256": "9540479e60a507a54db05a87273a32748b7a0f90f7fb071febd59844498bed2b",
+    "scope": "Actual source/model, variance, CDF direction, full quantifiers, genuine L1 moments and dyadic constants; read-only."
+  }
+}

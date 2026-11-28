@@ -1,0 +1,47 @@
+{
+  "scope": "Named helper declarations verified using copied pinned recurrence; no original FC import or exact site target check claimed.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/lean-workbench-public/checked_helpers/catchup-auxiliary-counterexamples.lean",
+    "source_sha256": "8df9ee92310fb788b70edb1b277a927f3aeb3c2ff5d95da45d99c3819c7976ac",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T05:28:30.961816+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 24.081,
+    "finished_utc": "2026-11-28T05:28:55.043019+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "CatchUpCertificate.check_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.six_pair_counterexample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.five_pair_counterexample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.external_T2_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.external_GE_odd_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

@@ -12,6 +12,10 @@ and a statement diagnostic. No original open conjecture is claimed solved.
   explicitly and adapts the accepted MO339137 bridge (credited in source);
   its self-contained Mathlib import audit passed. Original FC import audit
   still awaits the shared-library source build.
+- CatchUp: strict win/loss certificate checker and finite counterexamples to
+  external GE/T2 statements about arbitrary adjacent-pair unions. The original
+  interval conjecture and site R1.H1/H2 remain open. Exact pinned recurrence
+  bodies were copied and compared textually; original-FC-import audit is pending.
 - Security LP: the old binary-dimension output promise is impossible; an
   already-pending corrected reduction supplies the repair route. This does
   not refute the security-game conjecture.

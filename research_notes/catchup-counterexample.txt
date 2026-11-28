@@ -1,0 +1,62 @@
+CHECKED DIAGNOSTIC: generalized adjacent-pair route fails
+
+Scope
+  This does NOT disprove CatchUp on {1,...,N}, either site R1.H1/R1.H2,
+  or any statement about optimal play on consecutive intervals.
+  It refutes an external stronger structural conjecture proposed as a route
+  to the interval conjecture. The conditional reduction itself remains true,
+  but its GE and T2 hypotheses are not universally valid.
+
+Five-pair witness
+  A = {97,106,113,134,172} consists of five nonadjacent positive starts.
+  R = {97,98,106,107,113,114,134,135,172,173}.
+  The exact pinned CatchUp.valueAux recurrence at (R,0,1,false) returns LOSS.
+  Every legal first pick loses. Therefore the odd-pair gap-one GE guarantee
+  and the generalized adjacent-pair drawing conjecture are false.
+
+Six-pair T2 witness
+  Add the pair{1,2}: A'={1,97,106,113,134,172} has even cardinality and 2 is
+  not a pair start. At deficit2, exact valueAux(R union{1,2},0,2,false)=WIN.
+  The winning strategy starts by taking1 and then2 in the same catch-up turn,
+  handing the opponent the five-pair losing position at deficit1.
+
+Verification and provenance
+  checked_helpers/catchup-auxiliary-counterexamples.lean is self-contained except
+  standard minimal Mathlib imports. It includes a proof that its Boolean
+  strict win/loss certificate checker implies the exact pinned recurrence.
+  A win node chooses a legal pick; a loss node checks every legal pick.
+  It uses decide +kernel, not native_decide. The witness DAG has1509 nodes.
+  Named declarations: CatchUpCertificate.check_sound,
+  six_pair_counterexample, five_pair_counterexample,
+  external_T2_false, external_GE_odd_false.
+  The final named audit is checked_helpers/catchup-auxiliary-counterexamples.axioms.txt.
+  Only the allowed axioms propext, Classical.choice, Quot.sound are permitted.
+
+  Minimal-import scope: definitions Outcome, neg, best, and valueAux are copied
+  byte-for-byte from pinned FormalConjectures.Paper.CatchUpConjecture, with
+  namespace renamed to PinnedCatchUp. A textual source-body equality receipt
+  is research_notes/catchup-pinned-definition-comparison.json, pin
+  9097e2f90e66d2f6244209cb1c07f7120d17ec53. The original whole-FC import audit
+  remains pending the source prewarm, so this is not called an original-import
+  checker pass. The source preserves Apache-2.0 and applicable MIT notices.
+
+  The external adjacent-pair definitions and statements are at commit
+  9c848b0a35cc23a71b43d77c38b8e4177ea46b2d in Daniel Puri's repository:
+  https://github.com/danielpuri1901/erdos-lean-formalization/blob/9c848b0a35cc23a71b43d77c38b8e4177ea46b2d/Solution/Reduction.lean
+  https://github.com/danielpuri1901/erdos-lean-formalization/blob/9c848b0a35cc23a71b43d77c38b8e4177ea46b2d/Solution/Hard.lean
+  The notebook explicitly reported finite testing only for the still-open
+  structural claims. We are not contradicting a claimed full proof.
+
+Independent computations
+  A separate absolute-score all-moves evaluator copied directly from pinned
+  recurrence confirmed both smaller witnesses, with13820 and94069 cached
+  states respectively. Receipt:
+  research_notes/catchup-counterexample-independent.json.
+  An independent whole-turn evaluator also cross-checks the structural scout.
+  The original discovered larger witness and intermediate535-based certificate
+  are preserved separately; the current smaller witness is not claimed minimal.
+
+Remaining task
+  The actual interval conjecture remains open. A viable replacement for the
+  adjacent-pair route must use extra interval structure or restrict pair shapes
+  enough to exclude these witnesses. No site step has been solved here.

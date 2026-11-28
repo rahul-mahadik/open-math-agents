@@ -1,0 +1,185 @@
+{
+  "checked_at_utc": "2026-11-28T13:43:53.760066+00:00",
+  "problem": "mo-315018",
+  "module": "OMAStatements.S_mo_315018",
+  "target": "type_of% @OMA.S_mo_315018.main",
+  "adapter": "OMA.solution",
+  "status": "proposed formalization awaiting human translation review",
+  "approved_registry_statement": false,
+  "validation_scope": "Full proof checker accepted AGAINST THE UNMERGED PROPOSED STATEMENT. This is pipeline and exact-proposition verification, not approval of the translation, acceptance against an existing approved target, or a claim of registry solve status.",
+  "mathematical_scope": "Full source claim: Bob wins every integer target N>36, after prescribed opening1,2, with nonzero decimal-digit increments and reaching or exceeding the target as victory. The evaluator is false for Alice next to move from current2. No extra target, boundary, periodicity, or residue assumptions.",
+  "statement_sha256": "eca115e339c381f7ba0f7a735f8a784abf6f2e9770d0a4d4aed4f90689ee8e55",
+  "proof_sha256": "624aea70fad97b78baabff0838dd791385851227dfc93f1d77b47aa6c5cd5aae",
+  "checked_original_standalone": "private_helpers/digit-increment-game-complete.lean",
+  "checked_original_standalone_sha256": "838265c8854ff9ce09367d42ca733fecac00637ab2939e8b32943ee1f65f0f1b",
+  "winning_definition_copied_verbatim_into_statement": true,
+  "winning_definition_sha256": "7226c4aeb5f7741a24ed9466ebc09d2fe4901dd5cb6d6d98aa261e9d762fede0",
+  "proof_uses_imported_actual_winning": true,
+  "proof_has_no_duplicate_winning_definition": true,
+  "original_seven_theorem_bodies_preserved_byte_for_byte": true,
+  "original_theorem_body_sha256": "922cf0296f0fec3026443540c83e6d582dcd2e313e62019135bfc6457fdaad37",
+  "adapter_design": "The duplicate well-founded evaluator was removed from the adapter. The unchanged theorem bodies resolve winning directly to OMA.S_mo_315018.winning via open OMA.S_mo_315018 inside DigitIncrementGame. OMA.solution applies the resulting original theorem directly. No recursor equivalence or source-model assumption is required.",
+  "import_normalization": "Original helper import Lean.Elab.Tactic.Omega is routed through Mathlib.Tactic.Order for the statement/proof submission import policy.",
+  "statement_intentional_main_placeholder_count": 1,
+  "proof_axioms_exclude_sorryAx": true,
+  "named_axioms": {
+    "OMA.solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DigitIncrementGame.bob_wins_all_targets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DigitIncrementGame.twenty_four_wins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "static_statement_lint": {
+    "file": "statements/mo-315018.lean",
+    "type": "statement",
+    "problem": "mo-315018",
+    "module": "OMAStatements.S_mo_315018",
+    "ok": true,
+    "kind": "statement",
+    "polarity": "proof",
+    "theorem": "OMA.S_mo_315018.main",
+    "imports": "Mathlib",
+    "errors": [],
+    "target": ""
+  },
+  "static_proof_lint": {
+    "file": "proofs/mo-315018.lean",
+    "type": "proof",
+    "problem": "mo-315018",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mo_315018",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_315018.main",
+    "decl": "OMA.S_mo_315018.main"
+  },
+  "receipts": {
+    "statement_validation": "/workspace/scratch/private-probability-audits/20261128T133938Z-proof-l6c1q35v/verdict.json",
+    "proof_validation": "/workspace/scratch/private-probability-audits/20261128T134247Z-proof-5_cdjlve/verdict.json",
+    "named_audit": "/workspace/scratch/private-probability-audits/20261128T134230Z-helper-gfmtqiov/verdict.json",
+    "original_standalone_audit": "/workspace/private-math-research/private_notes/digit-increment-game-checks/20261128T133531Z-helper-fw3ia1d6/verdict.json"
+  },
+  "results": {
+    "statement_validation": {
+      "file": "statements/mo-315018.lean",
+      "type": "statement",
+      "problem": "mo-315018",
+      "module": "OMAStatements.S_mo_315018",
+      "ok": true,
+      "kind": "statement",
+      "polarity": "proof",
+      "theorem": "OMA.S_mo_315018.main",
+      "imports": "Mathlib",
+      "errors": [],
+      "target": "",
+      "verdict": "accepted",
+      "reason": "the statement compiles; it now needs a human review of the translation",
+      "log": "OMASubmission_444673.lean:32:8: warning: declaration uses `sorry`\n'OMA.S_mo_315018.main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    },
+    "proof_validation": {
+      "file": "proofs/mo-315018.lean",
+      "type": "proof",
+      "problem": "mo-315018",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAStatements.S_mo_315018",
+      "errors": [],
+      "target": "type_of% @OMA.S_mo_315018.main",
+      "decl": "OMA.S_mo_315018.main",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "named_audit": {
+      "verdict": "helpers_verified",
+      "reason": "named helper declarations compile with allowed axioms",
+      "axioms": {
+        "OMA.solution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitIncrementGame.bob_wins_all_targets": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitIncrementGame.twenty_four_wins": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+    },
+    "original_standalone_audit": {
+      "verdict": "helpers_verified",
+      "reason": "named helper declarations compile with allowed axioms",
+      "axioms": {
+        "DigitIncrementGame.winning": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitIncrementGame.winning_eq_of_lt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitIncrementGame.winning_eq_false_of_ge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitIncrementGame.twenty_four_wins": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitIncrementGame.twenty_two_loses": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitIncrementGame.initial_loses": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitIncrementGame.bob_wins_all_targets": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+    }
+  },
+  "source_faithfulness_review": "private_notes/digit-game-independent-faithfulness.md",
+  "source_novelty_limitations": "private_notes/digit-game-source-novelty-and-scope.md",
+  "unverified_artifact_excluded": {
+    "path": "publication_candidates/digit-increment-game/standalone.lean",
+    "sha256": "75d7505e067174c09bf16236a514d37ead47775f4731b76aa8729c1467098b09",
+    "reason": "Older duplicate-recursor wrapper draft, explicitly excluded from this verification. The checked complete standalone is the original838265c8 helper listed above."
+  },
+  "checker_scripts": {
+    "check.sh": "59190c1af6dd215a2acda93bec1732693dc0507057e278567b3bcf773eded453",
+    "lint.py": "40a31bf459f26c87760b7a46bb585feb952ac487e9aa832bb9233a9a4c84777c"
+  },
+  "toolchain": "Lean4.33.1; FormalConjectures pinned9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "public_actions_by_this_worker": false
+}

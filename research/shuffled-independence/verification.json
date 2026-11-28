@@ -46,7 +46,10 @@
   },
   "file_hashes": {
     "standalone.lean": "8e84b3808a8e05a858eda07b4c11a5a4558e0a7039ab46021feb337be5cc6f57",
-    "README.txt": "7540120457b913abf780a5709c8447279e37015b526b1da8250364a110e912e4"
+    "README.txt": "7540120457b913abf780a5709c8447279e37015b526b1da8250364a110e912e4",
+    "statement.lean": "8bf3fa22c441351be10d13dfad5a8f839962ceb2da84d2170bfd6b6abc07147b",
+    "proof.lean": "df8460b9b9aa67fc2352d74d5f7414ea359afeeb153436c7a98ce201070df4e7",
+    "adapter-verification.json": "3f53bcd865e16ae237b05aefb0f165da0fe1cc80590009cacdb7a2504158eaf1"
   },
   "model_review": {
     "result": "PASS",
@@ -54,5 +57,19 @@
     "sha256": "b5c1412ac33707935c1784faca55c6b82f13d664c7c6edf17b261cd9b364e290"
   },
   "registry": "Existing catalog question, no approved statement or statement PR found. Proposed one-file statement PR first, linked complete proof, ordinary proof PR after human statement approval.",
-  "novelty": "Classical U-statistic/CS ingredients credited. No earlier exact complete derivation located in bounded source/public-proof search; not a priority guarantee."
+  "novelty": "Classical U-statistic/CS ingredients credited. No earlier exact complete derivation located in bounded source/public-proof search; not a priority guarantee.",
+  "exact_adapter_scope": "Full unmodified-checker acceptance AGAINST UNMERGED PROPOSED STATEMENT plus named allowed-axiom audit; not approval of source translation or registered-target acceptance.",
+  "adapter_audit": "20261128T133537Z-helper-eit7q4w_",
+  "statement_validation": {
+    "audit_id": "20261128T133442Z-proof-fs9peq1m",
+    "verdict": "accepted",
+    "scope": "Statement compiles and passes format; now requires human translation review."
+  },
+  "proposed_statement_proof_validation": {
+    "audit_id": "20261128T133507Z-proof-zlvskeok",
+    "verdict": "accepted",
+    "scope": "Kernel accepted against exact UNMERGED proposed statement in isolated local review repo. Original registered-target translation approval remains pending."
+  },
+  "adapter_import_normalization": "Only direct Lean.Elab.Tactic.Omega import changed to Mathlib.Tactic.Order; every mathematical declaration remains identical to frozen standalone.",
+  "registered_target_acceptance": false
 }

@@ -1,0 +1,147 @@
+{
+  "checked_at_utc": "2026-11-28T13:36:40.430354+00:00",
+  "problem": "mo-248118",
+  "module": "OMAStatements.S_mo_248118",
+  "namespace": "OMA.S_mo_248118",
+  "target": "type_of% @OMA.S_mo_248118.main",
+  "adapter": "OMA.solution",
+  "status": "proposed formalization awaiting human translation review",
+  "approved_registry_statement": false,
+  "validation_scope": "Full proof checker accepted AGAINST THE UNMERGED PROPOSED STATEMENT. This is not approval of the translation, acceptance against an existing approved original target, or a claim of registry solve status.",
+  "mathematical_scope": "The source’s explicitly requested k=n-1 regime, arbitrary nonsymmetric probability masses with every n-1 marginal uniform, independent uniform padding to m=n², independent uniform permutation, exponential alphabet growth, and negligible half-L1 TV against every polynomial. No assertion for arbitrary smaller k.",
+  "statement_sha256": "8bf3fa22c441351be10d13dfad5a8f839962ceb2da84d2170bfd6b6abc07147b",
+  "proof_sha256": "df8460b9b9aa67fc2352d74d5f7414ea359afeeb153436c7a98ce201070df4e7",
+  "closed_source_sha256": "8e84b3808a8e05a858eda07b4c11a5a4558e0a7039ab46021feb337be5cc6f57",
+  "closed_mathematical_body_sha256": "7dd7649a357c40531357e6773d9ac10adf64f5f035a6c25ebf4af4011d8f9660",
+  "closed_mathematical_body_bytes": 37979,
+  "closed_mathematical_body_preserved_byte_for_byte": true,
+  "closed_source_changes_in_adapter": [
+    {
+      "from": "import Lean.Elab.Tactic.Omega",
+      "to": "import Mathlib.Tactic.Order",
+      "reason": "Official proof lint permits only Mathlib imports following the proposed target import; both routes expose the same Omega tactic."
+    }
+  ],
+  "normalized_closed_source_preserved_byte_for_byte": true,
+  "canonical_positions": "firstCoordinates n = Fin.castLEEmb (Nat.le_self_pow two_ne_zero n)",
+  "output_mass": "sum_{sigma in Perm(Fin(n²))} p(x composed sigma composed firstCoordinates) / ((n²)! * a^(n²-n))",
+  "distance": "halfL1Uniform q = (sum_x |q(x)-1/a^m|)/2",
+  "placeholder_independence": {
+    "statement_contains_one_intentional_main_placeholder": true,
+    "proof_axioms_exclude_sorryAx": true,
+    "named_axioms": {
+      "OMA.solution": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ShuffleComplete.exponential_alphabet_negligible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ShuffleComplete.padded_shuffle_probability_and_tv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "static_statement_lint": {
+    "file": "statements/mo-248118.lean",
+    "type": "statement",
+    "problem": "mo-248118",
+    "module": "OMAStatements.S_mo_248118",
+    "ok": true,
+    "kind": "statement",
+    "polarity": "proof",
+    "theorem": "OMA.S_mo_248118.main",
+    "imports": "Mathlib",
+    "errors": [],
+    "target": ""
+  },
+  "static_proof_lint": {
+    "file": "proofs/mo-248118.lean",
+    "type": "proof",
+    "problem": "mo-248118",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mo_248118",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_248118.main",
+    "decl": "OMA.S_mo_248118.main"
+  },
+  "receipts": {
+    "statement_validation": "/workspace/scratch/private-probability-audits/20261128T133442Z-proof-fs9peq1m/verdict.json",
+    "proof_validation": "/workspace/scratch/private-probability-audits/20261128T133507Z-proof-zlvskeok/verdict.json",
+    "named_audit": "/workspace/scratch/private-probability-audits/20261128T133537Z-helper-eit7q4w_/verdict.json"
+  },
+  "results": {
+    "statement_validation": {
+      "file": "statements/mo-248118.lean",
+      "type": "statement",
+      "problem": "mo-248118",
+      "module": "OMAStatements.S_mo_248118",
+      "ok": true,
+      "kind": "statement",
+      "polarity": "proof",
+      "theorem": "OMA.S_mo_248118.main",
+      "imports": "Mathlib",
+      "errors": [],
+      "target": "",
+      "verdict": "accepted",
+      "reason": "the statement compiles; it now needs a human review of the translation",
+      "log": "OMASubmission_443419.lean:57:8: warning: declaration uses `sorry`\n'OMA.S_mo_248118.main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    },
+    "proof_validation": {
+      "file": "proofs/mo-248118.lean",
+      "type": "proof",
+      "problem": "mo-248118",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAStatements.S_mo_248118",
+      "errors": [],
+      "target": "type_of% @OMA.S_mo_248118.main",
+      "decl": "OMA.S_mo_248118.main",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "named_audit": {
+      "verdict": "helpers_verified",
+      "reason": "named helper declarations compile with allowed axioms",
+      "axioms": {
+        "OMA.solution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ShuffleComplete.exponential_alphabet_negligible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ShuffleComplete.padded_shuffle_probability_and_tv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+    }
+  },
+  "independent_review": "private_notes/shuffle-independent-statement-adapter-review.txt",
+  "checker_scripts": {
+    "check.sh": "59190c1af6dd215a2acda93bec1732693dc0507057e278567b3bcf773eded453",
+    "lint.py": "40a31bf459f26c87760b7a46bb585feb952ac487e9aa832bb9233a9a4c84777c"
+  },
+  "toolchain": "Lean4.33.1; FormalConjectures pinned9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "public_actions_by_this_worker": false,
+  "closed_mathematical_body_hash_convention": "from first open scoped BigOperators through the last declaration, including final newline",
+  "closed_mathematical_body_trimmed_sha256": "40be69cf463a805673ed79ef118476bb67dcebbd450cc82678d127c890eb4e27",
+  "closed_mathematical_body_trimmed_bytes": 37978
+}

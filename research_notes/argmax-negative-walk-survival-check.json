@@ -1,0 +1,52 @@
+{
+  "scope": "Uniform sampled infinite-horizon nonpositive-path probability; no argmax comparison claimed.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/lean-workbench-public/checked_helpers/argmax-negative-walk-survival.lean",
+    "source_sha256": "8816c1ee8ef2924dccf0d29fca6bf490d7238dfa6b532a5202fa6ea97437adaf",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:30:38.119597+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 5.192,
+    "finished_utc": "2026-11-28T06:30:43.311768+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "ArgmaxGaussianBarrier.gaussian_upper_tail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianBarrier.geometric_union_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianBarrier.exists_barrier_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianBarrier.exists_uniform_gaussian_barrier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxNegativeWalkSurvival.gaussian_iic_real_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxNegativeWalkSurvival.exists_uniform_negative_walk_survival": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

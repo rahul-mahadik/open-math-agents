@@ -115,7 +115,10 @@ Formal gaps and scope
   See checked_helpers/argmax-survival-lower-bound.lean. This lower bound
   avoids the generating identity. PR20394 remains conditional: neither H1
   nor H2 has been submitted as proved.
-- Remaining discrete formal tasks: record reversal/future independence; positive r; weighted Sparre–Andersen/Wiener–Hopf
+- The uniform finite barrier and positive sampled nonpositive-path probability
+  r_d>0 are now checked in checked_helpers/argmax-negative-walk-survival.lean.
+- Remaining discrete formal tasks: the record/argmax comparison using past,
+  future and opposite-branch independence; weighted Sparre–Andersen/Wiener–Hopf
   identity (or its finite coefficient form); elementary coefficient bounds;
   countable disjoint-event summation and integer-threshold comparisons.
 - Continuous formal tasks: existence/uniqueness and distribution of the

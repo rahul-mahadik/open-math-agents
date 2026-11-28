@@ -40,6 +40,8 @@ and a statement diagnostic. No original open conjecture is claimed solved.
   Cyclic rotation, its probability inequality, the Gaussian endpoint law and
   endpoint tail estimate now yield an explicit survival lower bound
   c_d*exp(-d^2*n/2)/(1+n)^(3/2), uniformly over actual pre-Brownian versions.
+  A finite barrier and uniform positive probability of staying nonpositive at
+  every positive integer are also checked for negative drift.
   The survival upper bound, record/argmax comparison and continuous-maximizer
   estimates remain open.
   The original Brownian/random-walk probability estimates are not proved.

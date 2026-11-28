@@ -21,7 +21,9 @@ and a statement diagnostic. No original open conjecture is claimed solved.
   passed. https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/19627
 - Argmax: deterministic two-sided survival transport and profile-shift lemmas.
   Conditional reduction PR20394 passed the unchanged full local site checker;
-  the original Brownian/random-walk probability estimates are not proved.
+  The profile integral also has checked explicit upper/lower tail bounds;
+  finite convolution and factorial-weighted scalar bounds are checked too.
+  The original Brownian/random-walk probability estimates are not proved.
   https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/20394
 
 Use the exact Lean v4.33.1 and pinned Mathlib described in research-infra.

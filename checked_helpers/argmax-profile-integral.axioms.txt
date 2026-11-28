@@ -1,0 +1,8 @@
+'ArgmaxProfileIntegral.q_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxProfileIntegral.continuousOn_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxProfileIntegral.q_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxProfileIntegral.integrableOn_q_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxProfileIntegral.integral_q_Ici_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxProfileIntegral.q_lower_on_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxProfileIntegral.integral_q_Ici_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxProfileIntegral.integral_q_Ici_comparable' depends on axioms: [propext, Classical.choice, Quot.sound]

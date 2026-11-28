@@ -1,0 +1,7 @@
+'ArgmaxConvolution.antidiagonal_sum_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxConvolution.antidiagonal_sum_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxConvolution.convolution_le_of_profile_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxConvolution.polynomial_profile_half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxConvolution.polynomial_profile_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxConvolution.scalar_envelope_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxConvolution.scalar_envelope_factorial_sum_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]

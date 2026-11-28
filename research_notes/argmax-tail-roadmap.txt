@@ -1,0 +1,124 @@
+Argmax tail roadmap for mo-142880.R1
+2026-11-28 UTC. Research derivation, NOT a Lean proof or accepted target proof.
+
+Conclusion. The two hypotheses in PR20394 are mathematically sound for each
+fixed d>0. Constants may depend arbitrarily on d; no uniformity as d→0 is
+claimed. A full endpoint local-limit theorem is unnecessary for the discrete
+bound: a weighted survival generating identity and elementary coefficient
+estimates suffice. No simpler direct stochastic domination was established.
+
+Primary references checked
+1. R. Essifi, M. Peigné, K. Raschel (2013), Some aspects of fluctuations of
+   random walks on R and applications to random walks on R+ with non-elastic
+   reflection at 0, ALEA10,591–607; arXiv1301.5713v2.
+   https://www.idpoisson.fr/peigne/wp-content/uploads/sites/27/2018/11/fluctuation-rev.pdf
+   https://pure.tue.nl/ws/portalfiles/portal/26980999/1301.5713v2.pdf
+   Theorem1 (citing Iglehart and Le Page–Peigné) gives centered killed-walk
+   local limits. Its proof, eq(2.1), states the weighted survival generating
+   identity, and Lemma2 gives the coefficient upper bound. Remark4 supplies
+   sign/strict-boundary variants. Gaussian increments satisfy AA(R), C,M(2).
+2. D. L. Iglehart (1974), Random walks with negative drift conditioned to stay
+   positive, Journal of Applied Probability11(4),742–751.
+   https://doi.org/10.2307/3212557
+   Abstract and bibliography checked; full article not obtained. Do not cite
+   a specific uninspected theorem here as an independently verified shortcut.
+3. H. Stryhn (1996), The location of the maximum of asymmetric two-sided
+   Brownian motion with triangular drift, Statistics & Probability Letters
+   29(3),279–284. https://doi.org/10.1016/0167-7152(95)00183-2
+   Publisher abstract checked; full article paywalled. An openly accessible
+   primary paper by D. Li,S. Ling,H. Tong,G. Yang reproduces its density as
+   Theorem2, explicitly citing Stryhn Proposition1:
+   https://tsing.v-dk.com/wp-content/uploads/2016/09/Bridging.pdf
+   (On Brownian Motion Approximation of Compound Poisson Processes with
+   Applications to Threshold Models, page3). Only the law formula, not a
+   formal probability proof, is being reused below.
+
+Discrete derivation (independent elementary synthesis)
+Let S_n have iid N(-d,1) increments, S_0=0, M=sup_{n≥0}S_n, and
+r=P(M=0)=P(S_k≤0 for every k≥1). Then r>0. One elementary proof chooses
+K large: P(sup_{n≥1}S_n>K)≤e^(-dK)sum_{n≥1}e^(-d²n/2)<1, by Chernoff
+and a union bound. An independent first increment below -K then produces a
+strictly positive probability that the whole walk never exceeds zero.
+
+For the independent two-sided walk and its unique maximizer D, n≥1:
+  P(D=n)=r E[1_{S_1>0,...,S_n>0} F_M(S_n)].
+Reverse the first n increments to express the record event; increments after
+n and the other half-walk are independent. Since F_M(S_n) lies in[r,1]
+on the survival event, with p_n=P(S_1>0,...,S_n>0),
+  r²p_n ≤ P(D=n) ≤ r p_n.
+The negative mass is equal by reflection. Gaussian continuity removes all
+ties among countably many distinct integer times.
+
+Set a=d²/2. Under centered iid N(0,1) increments W_n, define
+  u_0=1,
+  u_n=E[e^(-dW_n)1_{W_1>0,...,W_n>0}] (n≥1).
+Gaussian change of density gives p_n=e^(-an)u_n. Put b_0=0 and, k≥1,
+  b_k=(1/k)E[e^(-dW_k)1_{W_k>0}]
+     =1/(k sqrt(2πk)) integral_0^∞ exp(-dy-y²/(2k))dy.
+The weighted survival identity (eq2.1 in reference1, sign reversed) is
+  sum_{n≥0}u_n z^n=exp(sum_{k≥1}b_k z^k), 0≤z<1.
+Equivalently, n≥1,
+  u_n=sum_{m=1}^n (1/m!) sum_{k_1,...,k_m≥1;sum k_i=n} product_i b_{k_i}.
+The n=0 coefficient is1, and m>n has no compositions because b_0=0.
+
+Direct Gaussian integration, using only y∈[0,1] for the lower bound, gives
+  L n^(-3/2)≤b_n≤B n^(-3/2),
+  L=e^(-d-1/2)/sqrt(2π)>0, B=1/(d sqrt(2π)), n≥1.
+Consequently S=sum b_k≤3B<∞ (integral bound for sum n^(-3/2)).
+For a composition into m≥1 parts, some part is at least n/m. Thus its
+m-fold convolution is at most B m^(5/2) S^(m-1)n^(-3/2); the bound also
+holds for m>n, when the convolution is zero. Since exp has nonnegative
+coefficients, u_n≥b_n and
+  u_n≤U n^(-3/2), U=B(S²+3S+1)e^S,
+using m^(5/2)≤m³ and sum_{m≥1}m³S^(m-1)/m!=(S²+3S+1)e^S.
+
+A looser option is friendlier to binary convolution formalization: set
+w_n=(1+n)^(-3/2), K=2^(3/2), B'=KB. If sequences have pointwise profile
+bounds and total masses, split each antidiagonal i+j=n according to the
+larger index. Induction gives
+  (b^{*m})_n≤m K^(m-1)B'S^(m-1)w_n,
+and hence u_n≤B'exp(KS)w_n for n≥1. No asymptotic theorem is needed after
+the generating identity. This alternative avoids real powers of m.
+
+For H1 with x≥1, upper-tail geometric summation and one lower-tail mass
+already suffice. For q(x)=e^(-ax)/(1+x)^(3/2), one may take
+  C=r U 2^(3/2)/(1-e^(-a)), c=r²L e^(-a), R=1.
+Indeed P(D>x) sums n≥floor(x)+1; P(D≤-x) includes n=ceil(x), and
+ceil(x)≤x+1. These are precisely the strict-survival/complement conventions
+in H1. Constants depend only on d, not the realization of the Brownian law.
+
+Continuous derivation
+For T=argmax_{t∈R}(B_t-d|t|), the symmetric density at t>0 specializes to
+  f_d(t)=6d²exp(4d²t) Φ(-3d sqrt(t))-2d² Φ(-d sqrt(t)).
+Instead of subtracting asymptotic Gaussian tails, rewrite it positively:
+  f_d(t)=[2d/(sqrt(2π)t^(3/2))] e^(-at) J_t,
+  J_t=integral_0^∞ m(e^(-dm)-e^(-3dm))e^(-m²/(2t))dm.
+This follows by completing the square/integration by parts. For t≥1,
+  e^(-2d-2)(1-e^(-2d))≤J_t≤8/(9d²).
+For the lower bound restrict m∈[1,2]; the upper bound drops the last
+Gaussian factor and integrates m(e^(-dm)-e^(-3dm)). Thus define
+  A=2d e^(-2d-2)(1-e^(-2d))/sqrt(2π)>0,
+  Bc=16/(9d sqrt(2π)).
+Then A t^(-3/2)e^(-at)≤f_d(t)≤Bc t^(-3/2)e^(-at) for t≥1.
+For x≥1, integrating the lower bound over[x,x+1] and the upper bound over
+[x,∞) gives H2 with
+  c=A e^(-a), C=Bc 2^(3/2)/a, R=1.
+Symmetry and the continuous density identify P(T≤-x)=P(T>x), so the
+complementary left-tail convention agrees as well.
+
+Formal gaps and scope
+- No new probability theorem above has been kernel checked. PR20394 remains
+  conditional and neither H1 nor H2 has been submitted as proved.
+- Discrete formal tasks: finite-dimensional Gaussian density tilt; record
+  reversal/independence; positive r; weighted Sparre–Andersen/Wiener–Hopf
+  identity (or its finite coefficient form); elementary coefficient bounds;
+  countable disjoint-event summation and integer-threshold comparisons.
+- Continuous formal tasks: existence/uniqueness and distribution of the
+  two-sided drifted Brownian maximizer; derive/import the density through
+  Brownian hitting/maximum laws; positive integral identity and tail bounds.
+- Law invariance plus almost-sure uniqueness transfers both estimates to
+  every measurable maximizer in the exact target. This uniformity must be
+  proved, not silently assumed from a canonical probability-space model.
+- A pathwise bounded distance between sampled and continuous maximizers is
+  unavailable. Scaling a>1 alone worsens the negative signed tail; the shift
+  must control both directions. No simpler direct order was established.

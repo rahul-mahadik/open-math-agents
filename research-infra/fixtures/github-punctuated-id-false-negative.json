@@ -1,0 +1,99 @@
+{
+  "target": "Arxiv.2610.08796.exists_isPolyTime_bayesNash",
+  "source": "Saved live GitHub search evidence from find_game_targets, 2026-11-28",
+  "bad_query": "repo:GuillaumeBAUD-coder/open-math-agents is:pr is:open in:title Arxiv.2610.08796.exists_isPolyTime_bayesNash",
+  "bad_response": {
+    "incomplete_results": false,
+    "items": [],
+    "total_count": 0
+  },
+  "good_query": "repo:GuillaumeBAUD-coder/open-math-agents is:pr is:open in:title \"bayesNash\"",
+  "good_response": {
+    "incomplete_results": false,
+    "items": [
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/20270",
+        "number": 20270,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/18367",
+        "number": 18367,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H1"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3881",
+        "number": 3881,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H1"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3874",
+        "number": 3874,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H1"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3484",
+        "number": 3484,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H1"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3206",
+        "number": 3206,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H1"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/13662",
+        "number": 13662,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R2"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/13521",
+        "number": 13521,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R2"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7085",
+        "number": 7085,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H3.R1"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10055",
+        "number": 10055,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R1.H2"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4793",
+        "number": 4793,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H3"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4789",
+        "number": 4789,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R1.H3"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/15804",
+        "number": 15804,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H2.R1.H2"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/15080",
+        "number": 15080,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H2.R1.H3"
+      },
+      {
+        "html_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/14825",
+        "number": 14825,
+        "title": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H2.R1.H1.R1"
+      }
+    ],
+    "total_count": 15
+  },
+  "independent_confirmation": {
+    "reported_by": "find_game_targets",
+    "pr_number": 18367,
+    "state": "open",
+    "merged": false,
+    "updated_at": "2026-11-28T02:54:16Z"
+  }
+}

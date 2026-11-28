@@ -1,0 +1,101 @@
+Erdos 872 scout, checked 2026-11-28 UTC
+
+Exact pinned target
+  Erdos872.erdos_872.parts.i asks for epsilon>0 such that eventually
+  epsilon*n <= L(n). L is the finite minimax value with Prolonger first.
+  A completed-play lower bound pi(n), or n/log n, does not establish it.
+
+Source status and manuscript generations
+  The Erdős problem page/forum were blocked to direct retrieval (403/robots).
+  Search-index excerpts still identify the linear lower-bound question as open.
+  https://www.erdosproblems.com/872
+  https://www.erdosproblems.com/forum/thread/872
+
+  Author Om Buddhdev's directly linked PDF currently has title Improved Bounds
+  for the Primitive-Set Saturation Game. It proves/claims the unconditional bounds
+    (1/8-o(1))*n*loglog(n)/log(n) <= L(n) < (0.19+o(1))*n,
+  and explicitly leaves the linear/sublinear dichotomy unresolved.
+  https://sensho.xyz/papers/erdos-872.pdf
+  Local copy: erdos872-paper.pdf and extracted erdos872-paper.txt.
+
+  This PDF is not the latest manuscript generation. The author's repository
+  README calls the July-10 paper historical and points instead to a July-24
+  R179 manuscript claiming L(n)=o(n), under community audit.
+  https://github.com/xa8zz/erdos-harness
+  https://github.com/xa8zz/erdos-harness/blob/main/erdos-872/researcher-R179-lean-verified-manuscript.md
+  https://aixiv.online/abs/2609.02932
+  Archived manuscript DOI: 10.5281/zenodo.21545919.
+  The claimed Lean verification has ONE extra problem-specific axiom,
+  A3_exceptional_set_estimate. Therefore it does not meet Left to Solve's
+  accepted-axiom rules. No independent verification or withdrawal was established
+  in this scout; the older PDF must not be mistaken for a retraction of R179.
+
+Concrete unconditional strategy from the historical paper, Section 4.2
+  Fix 0<delta<1/2. Let A be odd primes a<=n^delta, with candidate large primes
+  b in (n/(2a),n/a]. Every product ab lies in the upper half (n/2,n].
+  Activation phase: on each Prolonger turn, take the smallest still-legal
+  singleton a in A and play a legal product ab. Prime number estimates supply
+  more candidate b than the number of earlier moves. When Shortener instead
+  takes a small singleton a', charge it to the preceding activation a<=a'.
+  Consequently the activated small-prime set A0 retains at least half of the
+  original reciprocal-prime mass.
+
+  Form the surviving bipartite fan with edges (a,b), a in A0 and ab still legal.
+  The raw number of edges is at least (1/4-o(1))*n*loglog(n)/log(n), and activation
+  damage is O(|A|^2)=o(n/log n). Prolonger repeatedly selects a large-prime right
+  vertex of maximum live degree and plays one incident product. This makes b
+  unavailable without choosing b; every other surviving product in that star
+  stays legal until individually selected, so terminal maximality realizes it.
+
+Useful finite capture lemma (paper Lemma 4.3)
+  In a finite bipartite graph, Maker captures a maximum-degree right star each
+  turn. Breaker may delete one right star, delete one edge, or do nothing.
+  Let C be captured edges and X individual edge deletions. Then
+    2*(C+X) >= |E|.
+  Indeed Breaker's right-star deletion in each round has size at most the
+  immediately preceding Maker capture. Hence D_right<=C and
+  |E|=C+D_right+X<=2*C+X<=2*(C+X).
+  Combined with activation, this gives the 1/8 lower-bound coefficient above.
+  The paper's artifact map labels this whole lower bound prose-only.
+
+  A later July-2026 repository note, RESULT_UNCONDITIONAL_RANK_THREE.md,
+  replaces the historical paper's conditional rank-three lower bound with a
+  claimed unconditional c_delta*n*(loglog n)^2/log n bound. It explicitly
+  labels itself a proof draft with internal checking, without independent
+  peer review or a complete Lean formalization. Its repair scores exact-target
+  moves by BOTH players in the potential; an exact target deletion then adds
+  one to the move bank instead of being treated as a free deletion.
+  https://github.com/xa8zz/erdos-harness/blob/main/erdos-872/RESULT_UNCONDITIONAL_RANK_THREE.md
+  This improved lower-bound scale is still sublinear.
+
+Why this does not solve the pinned target
+  All available fan targets are semiprimes. Their count is of order
+  n*loglog(n)/log(n), so even perfect fan capture is sublinear.
+  A rank-three extension in the historical paper assumes a restricted safe-edge
+  property only for strategy-generated states. The analogous unrestricted
+  property is explicitly refuted by finite arithmetic examples in Appendix A.
+  The later note repairs the actual-game scoring instead; this does not justify
+  freely iterating to unbounded rank. Uniform control of the constants,
+  arithmetic supply, and strategy losses would still be needed for a linear
+  result. No elementary positive linear strategy was found.
+
+R179's actual remaining density input (possible negative route, not a quick task)
+  Factor x=a_K(x)*t_K(x) at the first jump in its ordered prime factors, where
+  each retained prime p_i satisfies p_i<=K*product(previous retained primes).
+  For every fixed K>2, A>=2, 0<delta,gamma<1 and epsilon>0, it assumes eventually
+  that the number of x in [1,N] with x<=delta*N, a_K(x)<=A, or a_K(x)>N^gamma is
+  at most
+    (delta+C_exc*(1+log A)/log K+epsilon)*N,
+  for a single absolute C_exc>0 independent of all parameters.
+  The manuscript derives this from a uniform rough-number sieve bound and a
+  sparse K-dense-number estimate, then obtains a robust-game density recursion
+    c_b <= (1/2)*c_(b+1)
+  implying c_1=0. Formalizing the sieve/Rankin input and auditing the reduction
+  to the pinned minimax definition is substantial analytic and formal work.
+
+Assessment
+  No small proof of the linear target, and no justified positive constant,
+  emerged. The finite capture lemma is clean and useful but only advances a
+  sublinear partial bound. The newest claimed negative solution warrants audit
+  before committing to a positive linear strategy. No lease acquired, Lean build
+  launched, or external mutation performed by this scout.

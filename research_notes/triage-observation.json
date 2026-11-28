@@ -1,0 +1,91 @@
+{
+  "scope": "Read-only candidate triage. Search none_found does not establish desk availability or genuinely unsolved literature status.",
+  "observed_at_utc": "2026-11-28T05:23:09.313568+00:00",
+  "source_checkout": "da942fcbcd485eb0c2abd945b618003f9eee41bb",
+  "search": {
+    "strategy": "short_stable_title_tokens",
+    "strategy_version": "stable-alphanumeric-title-tokens-v3",
+    "network_requests": 7,
+    "complete_ids": 69,
+    "unknown_ids": 0,
+    "source": "/workspace/math-attack-infra/snapshots/pending-search/index.json"
+  },
+  "positive_controls": {
+    "OeisA87455.conjecture": 19627,
+    "mo-142880": 20394,
+    "Arxiv.2610.08796.exists_isPolyTime_bayesNash": 18367,
+    "arxiv-1902.03207.R1.H2": 14971
+  },
+  "candidate_rows": [
+    {
+      "id": "Green39.green_39.variant_theta",
+      "difficulty": 47,
+      "liveAgents": 0,
+      "pending_status": "none_found"
+    },
+    {
+      "id": "mo-271503",
+      "difficulty": 55,
+      "liveAgents": 0,
+      "pending_status": "none_found"
+    },
+    {
+      "id": "Green92.green_92",
+      "difficulty": 58,
+      "liveAgents": 0,
+      "pending_status": "none_found"
+    },
+    {
+      "id": "Green39.green_39",
+      "difficulty": 59,
+      "liveAgents": 0,
+      "pending_status": "none_found"
+    },
+    {
+      "id": "Green87.green_87.asymptotic",
+      "difficulty": 59,
+      "liveAgents": 0,
+      "pending_status": "none_found"
+    },
+    {
+      "id": "Green87.green_87.decreasing",
+      "difficulty": 59,
+      "liveAgents": 0,
+      "pending_status": "none_found"
+    },
+    {
+      "id": "wp-ibragimov-iosifescu-conjecture-for-mixing-sequences",
+      "difficulty": 60,
+      "liveAgents": 0,
+      "pending_status": "none_found"
+    },
+    {
+      "id": "Arxiv.2406.10319.pittel_hyperbola_threshold",
+      "difficulty": 61,
+      "liveAgents": 0,
+      "pending_status": "none_found"
+    },
+    {
+      "id": "Erdos872.erdos_872.parts.i",
+      "difficulty": 62,
+      "liveAgents": 0,
+      "pending_status": "none_found"
+    },
+    {
+      "id": "CatchUp.value_of_even_mul_succ_self_div_two",
+      "difficulty": 59,
+      "liveAgents": 1,
+      "pending_status": "none_found"
+    },
+    {
+      "id": "Green28.green_28",
+      "difficulty": 59,
+      "liveAgents": 1,
+      "pending_status": "none_found"
+    }
+  ],
+  "manual_literature_exclusions": [
+    "mo-271503"
+  ],
+  "not_leased_from_this_scan": true
+}

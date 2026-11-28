@@ -1,0 +1,27 @@
+Selection cautions, observed 2026-11-28 UTC
+
+Site kind=open, a low difficulty score, and zero live members are triage
+signals. They do not establish that a mathematical problem remains unsolved,
+or that the desk will grant a lease. Read the exact statement and sources.
+
+- mo-271503 (lognormal sample mean median versus mean): the accepted statement
+  documentation identifies Kwapien1994 and Ehrhard's inequality as a known
+  route, with strictness. Excluded from the user's genuinely-unsolved search.
+- mo-157184 (iterated conditional expectations): Lan-Hu-Sun gives negative
+  results for3/4 sub-sigma-fields, settling the old convergence conjecture.
+  https://arxiv.org/abs/1903.03917
+  https://doi.org/10.1007/s10959-020-01000-5
+- arxiv-1902.03207.R1.H2 (critical percolation parameter below1): pending
+  PR14971 found by the validated short numeric03207 title search.
+- Full punctuated GitHub title searches can return0 for a known open PR.
+  The first18-batch scan used that unreliable strategy and was invalidated.
+  A second strategy also split letters from numbers in OeisA87455 and missed
+  PR19627; it too was invalidated. V3 preserves that complete token.
+  The new short-token strategy is tested against saved real evidence, exact
+  local title matching, and the known open security PR18367 and percolation
+  PR14971, and both of our submitted PRs19627/20394. Search none_found still
+  does not guarantee desk availability.
+
+Research code and reports have distinct scopes: computational diagnostics,
+Lean-checked supporting lemmas, exact-target local acceptance, upstream merge,
+and a solution to the original conjecture must not be conflated.

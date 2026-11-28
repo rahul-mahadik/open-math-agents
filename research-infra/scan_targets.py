@@ -14,6 +14,7 @@ import time
 import urllib.parse
 import urllib.error
 import urllib.request
+from pending_search import fetch_pending, pending_for_id
 
 FIELDS = ("Probability", "Game Theory & Economics")
 UPSTREAM = "GuillaumeBAUD-coder/open-math-agents"
@@ -132,8 +133,7 @@ def local_steps(repo, rows, prs):
             continue
         for match in pattern.finditer(code):
             problem_id = path.stem + ".H" + match[1]
-            pending = [pr for pr in prs.get("prs", []) if re.search(
-                r"(?<![A-Za-z0-9_.'-])" + re.escape(problem_id) + r"(?![A-Za-z0-9_.'-])", pr["title"])]
+            pending, pending_status, pending_query = pending_for_id(problem_id, prs)
             relative = "proofs/" + problem_id + ".lean"
             file_present = (repo / relative).is_file()
             proof_present = file_present and relative in tracked
@@ -142,6 +142,7 @@ def local_steps(repo, rows, prs):
                           "module": "OMAReductions.R_" + re.sub(r"[^A-Za-z0-9]", "_", path.stem),
                           "declaration": namespace + ".H" + match[1], "hypothesis": match[2].strip(),
                           "local_proof_present": proof_present, "pending_prs": pending,
+                          "pending_status": pending_status, "pending_query": pending_query,
                           "local_work_file_present": file_present and relative not in tracked,
                           "needs_desk_check": True, "live_status": "unknown"})
     return steps
@@ -179,6 +180,7 @@ def verify_steps(steps, cache, *, refresh=False, max_checks=10, offline=False, r
     requested = set(requested_ids or [])
     candidates = [step for step in steps if not step["local_proof_present"]
                   and not step["local_work_file_present"] and not step["pending_prs"]
+                  and step.get("pending_status") != "unknown"
                   and (not requested or step["id"] in requested)]
     candidates.sort(key=lambda step: (step.get("parent_difficulty", 101), step["id"]))
     checked = 0
@@ -220,13 +222,14 @@ def verify_steps(steps, cache, *, refresh=False, max_checks=10, offline=False, r
     return checked
 
 
-def fetch_lists(cache, offline=False):
+def fetch_lists(cache, offline=False, reuse_cache=False, max_cache_age=300):
     rows = []
     next_request = 0.0
     for field in FIELDS:
         slug = "probability" if field == FIELDS[0] else "game-economics"
         path = cache / (slug + ".json")
-        if offline:
+        recent = path.exists() and 0 <= time.time() - path.stat().st_mtime <= max_cache_age
+        if offline or reuse_cache or recent:
             pages = read_json(path)
         else:
             pages, offset = [], 0
@@ -253,26 +256,6 @@ def fetch_lists(cache, offline=False):
     return {x["id"]: x for x in rows}.values()
 
 
-def fetch_prs(cache, limit, offline=False):
-    path = cache / "open-prs.json"
-    if offline:
-        return read_json(path)
-    command = ["gh", "pr", "list", "--repo", UPSTREAM, "--state", "open", "--limit", str(limit),
-               "--json", "number,title,url"]
-    try:
-        result = subprocess.run(command, text=True, capture_output=True, timeout=60)
-        if result.returncode:
-            state = {"status": "unknown", "reason": "gh pr list failed", "prs": []}
-        else:
-            prs = json.loads(result.stdout)
-            state = {"status": "complete" if len(prs) < limit else "possibly_truncated",
-                     "requested_limit": limit, "prs": prs}
-    except (OSError, subprocess.TimeoutExpired, ValueError) as error:
-        state = {"status": "unknown", "reason": type(error).__name__, "prs": []}
-    write_json(path, state)
-    return state
-
-
 def classify(rows, targets, pr_state):
     selected, rejected = [], []
     for row in rows:
@@ -286,15 +269,12 @@ def classify(rows, targets, pr_state):
         if not target: reasons.append("no_local_exact_lean_target")
         elif target.get("local_proof_present"): reasons.append("local_proof_already_present")
         elif target.get("local_work_file_present"): reasons.append("local_work_file_present")
-        matches = [p for p in pr_state.get("prs", []) if re.search(
-            r"(?<![A-Za-z0-9_.'-])" + re.escape(problem_id) + r"(?![A-Za-z0-9_.'-])", p["title"])]
-        # A reduction PR named <id>.R<n> is also unfinished work on the parent.
-        matches += [p for p in pr_state.get("prs", []) if p not in matches and re.search(
-            r"(?<![A-Za-z0-9_.'-])" + re.escape(problem_id) + r"\.R\d+(?:\b|\.)", p["title"])]
+        matches, pending_status, coverage = pending_for_id(problem_id, pr_state)
         row["pending_prs"] = matches
-        row["pending_status"] = "pending" if matches else ("none_found" if pr_state.get("status") == "complete" else "unknown")
+        row["pending_status"] = pending_status
+        row["pending_query"] = coverage
         if matches: reasons.append("open_pr")
-        elif pr_state.get("status") != "complete": reasons.append("pending_status_unknown")
+        elif pending_status == "unknown": reasons.append("pending_status_unknown")
         row["exact_target"] = target
         if reasons:
             row["excluded_reasons"] = reasons; rejected.append(row)
@@ -310,7 +290,10 @@ def main():
     parser.add_argument("--repo", type=Path, default=Path("/workspace/open-math-agents"))
     parser.add_argument("--cache", type=Path, default=Path(__file__).resolve().parent / "snapshots")
     parser.add_argument("--offline", action="store_true", help="use prior snapshot only; no API or gh calls")
-    parser.add_argument("--pr-limit", type=int, default=10000)
+    parser.add_argument("--reuse-lists", action="store_true", help="reuse cached field lists while refreshing relevant GitHub searches")
+    parser.add_argument("--pr-limit", type=int, default=100, help="result cap per relevant title-search batch (1..100); never a global PR download")
+    parser.add_argument("--max-pr-batches", type=int, default=20, help="maximum relevant search requests (0..100, default20)")
+    parser.add_argument("--pending-cache-max-age-seconds", type=int, default=60, help="reuse per-ID search observations this recent (0..3600;0 forces refresh)")
     parser.add_argument("--show", type=int, default=20)
     parser.add_argument("--verify-steps", action="store_true", help="bounded read-only detail GETs for local step candidates")
     parser.add_argument("--max-step-checks", type=int, default=10, help="maximum detail requests (0..100, default 10)")
@@ -318,25 +301,43 @@ def main():
     args = parser.parse_args()
     if not 0 <= args.max_step_checks <= 100:
         parser.error("--max-step-checks must be between 0 and 100")
+    if not 1 <= args.pr_limit <= 100 or not 0 <= args.max_pr_batches <= 100:
+        parser.error("--pr-limit must be 1..100 and --max-pr-batches 0..100")
+    if not 0 <= args.pending_cache_max_age_seconds <= 3600:
+        parser.error("--pending-cache-max-age-seconds must be 0..3600")
     args.cache.mkdir(parents=True, exist_ok=True)
-    rows = list(fetch_lists(args.cache, args.offline))
-    prs = fetch_prs(args.cache, args.pr_limit, args.offline)
-    selected, rejected = classify(rows, local_targets(args.repo.resolve()), prs)
+    rows = list(fetch_lists(args.cache, args.offline, args.reuse_lists))
+    targets = local_targets(args.repo.resolve())
+    initial_steps = local_steps(args.repo.resolve(), rows, {"status": "unknown", "prs": []})
+    verify_steps(initial_steps, args.cache, offline=True)
+    main_ids = [row["id"] for row in rows if row.get("kind") == "open" and row.get("solved") is False
+                and not row.get("claimed") and not row.get("claim") and not row.get("proof_pending")
+                and row["id"] in targets and not targets[row["id"]].get("local_proof_present")
+                and not targets[row["id"]].get("local_work_file_present")]
+    step_ids = [step["id"] for step in initial_steps if not step["local_proof_present"]
+                and not step["local_work_file_present"] and step["api_verification"]["status"] not in {"settled", "not_listed"}]
+    prs = fetch_pending(args.cache, main_ids + step_ids, limit=args.pr_limit,
+                        max_batches=args.max_pr_batches, offline=args.offline,
+                        cache_max_age=args.pending_cache_max_age_seconds)
+    selected, rejected = classify(rows, targets, prs)
     steps = local_steps(args.repo.resolve(), rows, prs)
     checked = verify_steps(steps, args.cache, refresh=args.verify_steps, max_checks=args.max_step_checks,
                            offline=args.offline, requested_ids=args.step_id)
     write_json(args.cache / "local-steps.json", steps)
     snapshot = {"computed_at_utc": datetime.now(timezone.utc).isoformat(), "offline": args.offline,
                 "source_snapshots": {name: datetime.fromtimestamp((args.cache / name).stat().st_mtime, timezone.utc).isoformat()
-                                     for name in ("probability.json", "game-economics.json", "open-prs.json")},
+                                     for name in ("probability.json", "game-economics.json", "pending-search/index.json")
+                                     if (args.cache / name).exists()},
                 "ranking": "zero-live first, then lowest difficulty, then live count, then id",
-                "pending_query_status": prs["status"], "eligible": selected, "excluded": rejected}
+                "pending_query_status": prs["status"], "pending_search": {key: prs[key] for key in ("strategy", "strategy_version", "network_requests", "complete_ids", "unknown_ids", "source")},
+                "eligible": selected, "excluded": rejected}
     write_json(args.cache / "triage.json", snapshot)
     print(f"Eligible {len(selected)}; excluded {len(rejected)}; pending query {prs['status']}")
     for row in selected[:args.show]:
         print(f"{row.get('difficulty', '?'):>3}  live={row.get('liveAgents', '?')}  {row['id']}  [{row['exact_target']['origin']}]")
     print(f"Evidence: {args.cache / 'triage.json'}")
     plausible_steps = [step for step in steps if not step["local_proof_present"] and not step["local_work_file_present"] and not step["pending_prs"]
+                       and step["pending_status"] != "unknown"
                        and step["api_verification"]["status"] not in {"settled", "not_listed"}]
     listed_open = [step for step in plausible_steps if step["api_verification"]["status"] == "listed_open"]
     print(f"Local step candidates: {len(plausible_steps)}; API reports open: {len(listed_open)}; detail requests this run: {checked}")

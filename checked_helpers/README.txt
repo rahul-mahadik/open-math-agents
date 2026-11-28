@@ -37,8 +37,11 @@ and a statement diagnostic. No original open conjecture is claimed solved.
   positive-prefix survival tilt are now proved with actual Mathlib measures.
   The actual pre-Brownian unit-increment law and positive sampled-values
   survival tilt are now checked, uniformly over all probability-space versions.
-  A deterministic positive-rotation lemma is checked; its probability bound
-  is being formalized. The generating identity and argmax tail bounds remain open.
+  Cyclic rotation, its probability inequality, the Gaussian endpoint law and
+  endpoint tail estimate now yield an explicit survival lower bound
+  c_d*exp(-d^2*n/2)/(1+n)^(3/2), uniformly over actual pre-Brownian versions.
+  The survival upper bound, record/argmax comparison and continuous-maximizer
+  estimates remain open.
   The original Brownian/random-walk probability estimates are not proved.
   https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/20394
 

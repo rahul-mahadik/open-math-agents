@@ -1,0 +1,7 @@
+'ArgmaxCyclicSurvival.total_positive_le_card_mul_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxCyclicSurvival.gaussian_survival_ge_endpoint_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxGaussianEndpointLaw.gaussian_endpoint_hasLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxGaussianEndpoint.gaussian_endpoint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxSurvivalLower.gaussian_survival_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxSurvivalLower.gaussian_survival_profile_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgmaxSurvivalLower.brownian_survival_profile_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

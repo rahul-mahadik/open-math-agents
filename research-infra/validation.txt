@@ -52,14 +52,18 @@ test_settled_stops_after_one_post (test_sessions.SessionTests.test_settled_stops
 test_transport_errors_never_log_credential_url (test_sessions.SessionTests.test_transport_errors_never_log_credential_url) ... ok
 test_ttl_requires_explicit_restart (test_sessions.SessionTests.test_ttl_requires_explicit_restart) ... ok
 test_active_writers_refuse_preparation_without_any_archive (test_checkpoint.CheckpointTests.test_active_writers_refuse_preparation_without_any_archive) ... ok
+test_actual_file_cap_failure_leaves_partial_and_never_finalizes (test_checkpoint.CheckpointTests.test_actual_file_cap_failure_leaves_partial_and_never_finalizes) ... ok
 test_changed_inventory_prevents_finalizing_partial_archive (test_checkpoint.CheckpointTests.test_changed_inventory_prevents_finalizing_partial_archive) ... ok
 test_conservative_space_budget_never_assumes_compression (test_checkpoint.CheckpointTests.test_conservative_space_budget_never_assumes_compression) ... ok
+test_explicit_cap_allows_attempt_without_assuming_compression_fit (test_checkpoint.CheckpointTests.test_explicit_cap_allows_attempt_without_assuming_compression_fit) ... ok
+test_explicit_cap_does_not_bypass_reserve_or_active_writer_guard (test_checkpoint.CheckpointTests.test_explicit_cap_does_not_bypass_reserve_or_active_writer_guard) ... ok
 test_external_dependency_symlink_blocks_incomplete_checkpoint (test_checkpoint.CheckpointTests.test_external_dependency_symlink_blocks_incomplete_checkpoint) ... ok
 test_inventory_preserves_hidden_dependency_builds_and_hardlinks (test_checkpoint.CheckpointTests.test_inventory_preserves_hidden_dependency_builds_and_hardlinks) ... ok
 test_output_inside_source_is_blocked (test_checkpoint.CheckpointTests.test_output_inside_source_is_blocked) ... ok
+test_prepared_cap_is_recorded_and_enforced_in_compressor_child (test_checkpoint.CheckpointTests.test_prepared_cap_is_recorded_and_enforced_in_compressor_child) ... ok
 test_prepared_metadata_and_recipe_are_guarded_but_not_executed (test_checkpoint.CheckpointTests.test_prepared_metadata_and_recipe_are_guarded_but_not_executed) ... ok
 
 ----------------------------------------------------------------------
-Ran 60 tests in 11.504s
+Ran 64 tests in 13.528s
 
 OK

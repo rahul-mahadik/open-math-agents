@@ -32,8 +32,8 @@ is not inferred merely because no process is running: inspect the build exit
 status and expected compiled target artifacts first. A partially warmed but
 quiescent cache is still incrementally resumable, but must be labeled that way.
 
-Prepare only after the owner authorizes a checkpoint and writers have stopped
-----------------------------------------------------------------------------
+Prepare and capture once source writers have stopped
+-----------------------------------------------------
   python3 checkpoint.py --output /workspace/checkpoints/lean-cache.tar.zst \
     --prepare-dir /workspace/checkpoints/cache-plan
 
@@ -55,13 +55,45 @@ snapshot. Use a new plan/output path for every checkpoint. Existing archives or
 partials are never overwritten. A failed recipe leaves .partial for inspection,
 which is not a completed checkpoint and may consume disk until safely removed.
 
-Only after reviewing the plan and receiving capture authorization:
+Review the plan, then execute the authorized local capture once writers stop:
   bash /workspace/checkpoints/cache-plan/capture.sh
 
 That recipe is the mutating operation. It runs tar|zstd, checks the plan again,
 finalizes without overwriting an existing file, and writes archive.sha256. The
 archive contains all source roots plus CHECKPOINT.json and SOURCE-MANIFEST.json.
-No such recipe was executed during development/tests of this tool.
+No real cache-capture recipe was executed during development/tests of this tool.
+The file-cap regression test compresses only a tiny synthetic payload.
+
+
+Optional bounded compressed-output attempt
+------------------------------------------
+The default still requires the conservative archive budget plus reserve to fit.
+If that bound exceeds available disk, an explicit --max-archive-gib can permit
+an attempted capture without assuming any compression ratio:
+
+  python3 checkpoint.py --max-archive-gib 8 --reserve-gib 2 \
+    --output /workspace/checkpoints/lean-cache.tar.zst
+
+After the warm is quiescent, the same cap must be present when preparing:
+
+  python3 checkpoint.py --max-archive-gib 8 --reserve-gib 2 \
+    --output /workspace/checkpoints/lean-cache.tar.zst \
+    --prepare-dir /workspace/checkpoints/cache-plan
+
+This example requires at least 10 GiB free: the 8 GiB cap plus 2 GiB reserve.
+It does not promise the compressed checkpoint will fit under 8 GiB. The metadata
+records both the original conservative bound and the explicit cap, and labels
+compression fit unknown when appropriate. Pins, writer and inventory checks are
+unchanged; active writers still prevent preparation.
+
+The generated compressor child uses Python resource.setrlimit(RLIMIT_FSIZE)
+with an exact integer byte limit, then execs zstd. The cap does not use shell
+ulimit units and does not change the parent process's limits. Core dumps are
+disabled in that child. If output exceeds the cap, the compressor/pipeline fails;
+pipefail stops the recipe before finalization or checksum publication. Only a
+.partial file can remain, bounded by the cap. Inspect it after the processes
+stop before removing it. A small actual zstd regression test verifies kernel
+file-size enforcement and that the completed name is never created on failure.
 
 Resume on compatible Linux/architecture
 ---------------------------------------

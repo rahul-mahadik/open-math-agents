@@ -69,7 +69,7 @@ def inventory(roots):
             "external_symlinks": external}
 
 
-def resource_bound(tree, free, reserve):
+def resource_bound(tree, free, reserve, max_archive_bytes=None):
     # Conservative for this metadata inventory, including PAX headers and JSON.
     manifest_bytes = len(serialized(tree["entries"]))
     headers = sum(4096 + len(row["path"].encode()) + len(row.get("link", "").encode()) for row in tree["entries"])
@@ -77,11 +77,19 @@ def resource_bound(tree, free, reserve):
     headers = max(headers, 4096 * tree["entry_count"])
     tar_bytes = tree["payload_bytes"] + headers + manifest_bytes + 1024**2
     archive_bound = math.ceil(tar_bytes * 1.01) + 1024**2
+    if max_archive_bytes is not None and (not isinstance(max_archive_bytes, int) or isinstance(max_archive_bytes, bool) or max_archive_bytes <= 0):
+        raise ValueError("explicit archive cap must be a positive integer byte count")
+    budget = archive_bound if max_archive_bytes is None else max_archive_bytes
     return {"free_bytes": free, "reserve_bytes": reserve, "tar_bound_bytes": tar_bytes,
             "compressed_worst_case_budget_bytes": archive_bound,
-            "required_free_bytes": archive_bound + reserve,
+            "archive_budget_mode": "conservative" if max_archive_bytes is None else "explicit_compressed_cap",
+            "archive_cap_bytes": max_archive_bytes, "archive_budget_bytes": budget,
+            "required_free_bytes": budget + reserve,
             "headroom_after_bound_bytes": free - archive_bound - reserve,
-            "space_ok": free >= archive_bound + reserve,
+            "headroom_after_budget_bytes": free - budget - reserve,
+            "space_ok": free >= budget + reserve,
+            "compression_fit_unknown": max_archive_bytes is not None and max_archive_bytes < archive_bound,
+            "cap_enforcement": "RLIMIT_FSIZE bytes in compressor child" if max_archive_bytes is not None else None,
             "compression_ratio_assumed": False}
 
 
@@ -91,7 +99,7 @@ def existing_parent(path):
     return path
 
 
-def inspect(repo, fc, elan, download_cache, output, reserve=2 * GIB):
+def inspect(repo, fc, elan, download_cache, output, reserve=2 * GIB, max_archive_bytes=None):
     roots = [fc.resolve(), elan.resolve()]
     if download_cache and download_cache.exists(): roots.append(download_cache.resolve())
     environment = inspect_environment(repo.resolve(), fc.resolve(), elan.resolve())
@@ -105,8 +113,9 @@ def inspect(repo, fc, elan, download_cache, output, reserve=2 * GIB):
     if output.exists() or output.with_name(output.name + ".partial").exists(): blockers.append("archive or partial destination already exists")
     programs = {name: shutil.which(name) for name in ("tar", "zstd", "flock", "sha256sum")}
     if not all(programs.values()): blockers.append("tar, zstd, flock and sha256sum must already be installed")
-    bound = resource_bound(tree, shutil.disk_usage(existing_parent(output.parent)).free, reserve)
-    if not bound["space_ok"]: blockers.append("insufficient space for conservative archive bound plus reserve")
+    bound = resource_bound(tree, shutil.disk_usage(existing_parent(output.parent)).free, reserve, max_archive_bytes)
+    if not bound["space_ok"]:
+        blockers.append("insufficient space for " + ("conservative archive bound" if max_archive_bytes is None else "explicit archive cap") + " plus reserve")
     hashes = {name: sha_file(fc / name) for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json") if (fc / name).is_file()}
     report = {"observed_at_utc": datetime.now(timezone.utc).isoformat(), "mode": "status_only",
               "ready": not blockers, "blockers": blockers, "active_writers": environment["active_writers"],
@@ -117,6 +126,22 @@ def inspect(repo, fc, elan, download_cache, output, reserve=2 * GIB):
               "programs": programs, "resources": bound,
               "inventory": {key: value for key, value in tree.items() if key != "entries"}}
     return report, tree
+
+
+def compression_command(program, partial, max_archive_bytes=None):
+    command = [program, "-T2", "-3", "--no-progress", "-o", str(partial)]
+    if max_archive_bytes is None: return command
+    if not isinstance(max_archive_bytes, int) or isinstance(max_archive_bytes, bool) or max_archive_bytes <= 0:
+        raise ValueError("explicit archive cap must be a positive integer byte count")
+    # RLIMIT_FSIZE uses bytes, unlike shell ulimit's implementation-dependent units.
+    # Only the exec'ed compressor child is restricted; the parent and source tree
+    # are untouched. Disable cores so a limit failure cannot create another file.
+    code = ("import os,resource,signal,sys; cap=int(sys.argv[1]); "
+            "resource.setrlimit(resource.RLIMIT_FSIZE,(cap,cap)); "
+            "resource.setrlimit(resource.RLIMIT_CORE,(0,0)); "
+            "signal.signal(signal.SIGXFSZ,signal.SIG_DFL); "
+            "os.execv(sys.argv[2],sys.argv[2:])")
+    return [sys.executable, "-c", code, str(max_archive_bytes), *command]
 
 
 def verify_plan(path, before=False):
@@ -162,13 +187,13 @@ def prepare(report, tree, directory, repo, fc, elan):
         source = Path(root)
         command += ["-C", str(source.parent), "--add-file=" + source.name]
     command += ["-C", str(directory), "--add-file=CHECKPOINT.json", "--add-file=SOURCE-MANIFEST.json"]
-    compress = [report["programs"]["zstd"], "-T2", "-3", "--no-progress", "-o", str(partial)]
+    compress = compression_command(report["programs"]["zstd"], partial, report["resources"].get("archive_cap_bytes"))
     checker = [sys.executable, str(Path(__file__).resolve()), "--verify-plan", str(metadata)]
     lock_key = hashlib.sha256(str(fc.resolve()).encode()).hexdigest()[:24]
     locks = Path(__file__).resolve().parent / ".locks"
     lock_path = locks / ("fc-" + lock_key + ".lock")
     finalize = [sys.executable, "-c", "import os,sys; os.link(sys.argv[1],sys.argv[2]); os.unlink(sys.argv[1])", str(partial), str(output)]
-    lines = ["#!/usr/bin/env bash", "set -euo pipefail", "# Prepared recipe only; execute after the owner authorizes capture.",
+    lines = ["#!/usr/bin/env bash", "set -euo pipefail", "# Prepared recipe only; execute after the source warm is quiescent.",
              shlex.join(["mkdir", "-p", str(locks), str(output.parent)]), "exec 9>" + shlex.quote(str(lock_path)),
              shlex.join([report["programs"]["flock"], "-n", "9"]),
              "test ! -e " + shlex.quote(str(output)), "test ! -e " + shlex.quote(str(partial)),
@@ -189,6 +214,7 @@ def main():
     parser.add_argument("--download-cache", type=Path, default=Path.home() / ".cache/mathlib")
     parser.add_argument("--output", type=Path, default=Path("/workspace/checkpoints/lean-cache.tar.zst"))
     parser.add_argument("--reserve-gib", type=float, default=2)
+    parser.add_argument("--max-archive-gib", type=float, help="optional hard compressed-output cap; cap+reserve must fit, success below the cap is not guaranteed")
     parser.add_argument("--prepare-dir", type=Path, help="explicitly write metadata and guarded recipe only; never executes it")
     parser.add_argument("--verify-plan", type=Path)
     parser.add_argument("--before-capture", action="store_true", help="also recheck prepared free-space bound")
@@ -199,8 +225,14 @@ def main():
             print(json.dumps({"verified": True, "upstream_commit": plan["upstream_commit"], "capture_started": False}))
             return 0
         if not math.isfinite(args.reserve_gib) or args.reserve_gib < 1: raise ValueError("reserve must be finite and at least 1 GiB")
+        cap = None
+        if args.max_archive_gib is not None:
+            if not math.isfinite(args.max_archive_gib) or args.max_archive_gib <= 0:
+                raise ValueError("max archive size must be finite and positive")
+            cap = int(args.max_archive_gib * GIB)
+            if cap <= 0: raise ValueError("max archive size must be at least one byte")
         fc = (args.fc or args.repo / ".oma/formal-conjectures").resolve()
-        report, tree = inspect(args.repo, fc, args.elan_home, args.download_cache, args.output, int(args.reserve_gib * GIB))
+        report, tree = inspect(args.repo, fc, args.elan_home, args.download_cache, args.output, int(args.reserve_gib * GIB), cap)
         if args.prepare_dir: report["prepared_plan"] = prepare(report, tree, args.prepare_dir, args.repo, fc, args.elan_home)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0 if report["ready"] else 2

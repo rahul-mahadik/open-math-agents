@@ -201,9 +201,9 @@ these diagnostic commands themselves do not push or create PRs.
 
 Validation performed
 --------------------
-The complete suite has 60 tests: eleven scanner/step tests, thirteen scalable pending-
+The complete suite has 64 tests: eleven scanner/step tests, thirteen scalable pending-
 search tests, five checker tests, ten bootstrap tests, fourteen bounded-session
-and ledger tests, and seven checkpoint-planning tests. Regression coverage includes stale metadata, untracked drafts,
+and ledger tests, and eleven checkpoint-planning tests. Regression coverage includes stale metadata, untracked drafts,
 settled parents without direct proof files, exact/descendant matching, a global
 queue above 10000, one failed batch, result caps and incomplete responses,
 query/OR limits, persisted Retry-After cooldown and strict offline operation.
@@ -281,9 +281,16 @@ checkpoint.py is status-only by default and never creates an archive or starts
 a build. It inventories the complete hidden FC/dependency trees and elan,
 checks pins/writers/external links, and budgets space without assuming compression
 savings. Only an explicit --prepare-dir can write metadata and a guarded capture
-recipe, and preparation is refused while writers are active. The recipe remains
-unexecuted until the owner authorizes capture after the warm stops. It checks
+recipe, and preparation is refused while writers are active. The recipe is executed separately once the warm stops, within the authorized
+local task. It checks
 source consistency before/after, writes only .partial until those checks pass,
 and produces a final archive SHA256. See checkpoint-notes.txt for exact commands,
-restoration details and the narrow current disk headroom. No archive was created
-during development or tests.
+restoration details and the narrow current disk headroom. Development never
+captured the real cache; cap tests use only tiny synthetic compressed data.
+
+An optional checkpoint --max-archive-gib cap permits a safely bounded compressed-
+output attempt when the conservative uncompressed budget cannot fit. Cap plus
+reserve must fit; successful compression is not assumed. The zstd child enforces
+RLIMIT_FSIZE in exact bytes, and exceeding it leaves only a bounded .partial
+file without finalization. Default conservative behavior and source guards are
+unchanged. See checkpoint-notes.txt.

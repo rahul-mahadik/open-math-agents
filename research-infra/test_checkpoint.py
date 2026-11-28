@@ -1,11 +1,15 @@
-"""Checkpoint planning guards only: no test creates an archive or starts builds."""
+"""No real cache capture/build: only a tiny synthetic compressor-limit fixture."""
 import json
+import os
 from pathlib import Path
+import shlex
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from checkpoint import GIB, inspect, inventory, prepare, resource_bound, sha_file, verify_plan
+from checkpoint import GIB, compression_command, inspect, inventory, prepare, resource_bound, sha_file, verify_plan
 
 
 class CheckpointTests(unittest.TestCase):
@@ -94,6 +98,64 @@ class CheckpointTests(unittest.TestCase):
         report, _ = self.report()
         self.assertFalse(report["ready"])
         self.assertTrue(report["inventory"]["external_symlinks"])
+
+    def test_explicit_cap_allows_attempt_without_assuming_compression_fit(self):
+        tree = {"payload_bytes": 20 * GIB, "entry_count": 100, "entries": []}
+        conservative = resource_bound(tree, 14 * GIB, 2 * GIB)
+        capped = resource_bound(tree, 14 * GIB, 2 * GIB, 8 * GIB)
+        self.assertFalse(conservative["space_ok"])
+        self.assertTrue(capped["space_ok"])
+        self.assertEqual(capped["required_free_bytes"], 10 * GIB)
+        self.assertEqual(capped["archive_cap_bytes"], 8 * GIB)
+        self.assertTrue(capped["compression_fit_unknown"])
+        self.assertFalse(capped["compression_ratio_assumed"])
+
+    def test_explicit_cap_does_not_bypass_reserve_or_active_writer_guard(self):
+        tree = {"payload_bytes": 20 * GIB, "entry_count": 100, "entries": []}
+        self.assertFalse(resource_bound(tree, 14 * GIB, 2 * GIB, 13 * GIB)["space_ok"])
+        for cap in (0, -1, True):
+            with self.assertRaises(ValueError): resource_bound(tree, 14 * GIB, 2 * GIB, cap)
+        self.environment["active_writers"] = [{"pid": 71023, "program": "lake"}]
+        report, current = inspect(self.repo, self.fc, self.elan, self.cache, self.output, max_archive_bytes=8192)
+        self.assertFalse(report["ready"])
+        with self.assertRaisesRegex(ValueError, "blocked"):
+            prepare(report, current, self.root / "blocked-capped-plan", self.repo, self.fc, self.elan)
+
+    def test_prepared_cap_is_recorded_and_enforced_in_compressor_child(self):
+        report, tree = inspect(self.repo, self.fc, self.elan, self.cache, self.output, max_archive_bytes=8192)
+        folder = self.root / "capped-plan"
+        prepare(report, tree, folder, self.repo, self.fc, self.elan)
+        plan = json.loads((folder / "CHECKPOINT.json").read_text())
+        self.assertEqual(plan["resources"]["archive_cap_bytes"], 8192)
+        recipe = (folder / "capture.sh").read_text()
+        self.assertIn("resource.setrlimit(resource.RLIMIT_FSIZE", recipe)
+        self.assertIn("8192", recipe)
+        self.assertNotIn("ulimit", recipe)
+        self.assertFalse(self.output.exists())
+        from types import SimpleNamespace
+        needed = plan["resources"]["required_free_bytes"]
+        with patch("checkpoint.shutil.disk_usage", return_value=SimpleNamespace(free=needed - 1)):
+            with self.assertRaisesRegex(ValueError, "free space fell"):
+                verify_plan(folder / "CHECKPOINT.json", before=True)
+        with patch("checkpoint.shutil.disk_usage", return_value=SimpleNamespace(free=needed)):
+            verify_plan(folder / "CHECKPOINT.json", before=True)
+
+    def test_actual_file_cap_failure_leaves_partial_and_never_finalizes(self):
+        compressor = Path("/usr/bin/zstd")
+        if os.name != "posix" or not compressor.is_file():
+            self.skipTest("actual RLIMIT/zstd test requires the supported Linux compressor")
+        payload = self.root / "synthetic-random.bin"
+        payload.write_bytes(os.urandom(256 * 1024))
+        partial, completed = self.root / "synthetic.zst.partial", self.root / "completed.zst"
+        cap = 8192
+        command = compression_command(str(compressor), partial, cap)
+        finalize = [sys.executable, "-c", "import os,sys; os.link(sys.argv[1],sys.argv[2])", str(partial), str(completed)]
+        script = "set -euo pipefail\n" + shlex.join(["cat", str(payload)]) + " | " + shlex.join(command) + "\n" + shlex.join(finalize)
+        result = subprocess.run(["bash", "-c", script], capture_output=True, timeout=10)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertTrue(partial.exists())
+        self.assertLessEqual(partial.stat().st_size, cap)
+        self.assertFalse(completed.exists())
 
 
 if __name__ == "__main__": unittest.main()

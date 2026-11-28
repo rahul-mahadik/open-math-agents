@@ -110,7 +110,11 @@ Formal gaps and scope
 - Gaussian exponential tilt, finite product tensorization, finite unit-increment
   laws and the finite actual pre-Brownian positive-values survival identity are
   now kernel checked in checked_helpers/argmax-brownian-survival-tilt.lean.
-  PR20394 remains conditional; neither H1 nor H2 has been submitted as proved.
+  The cyclic survival inequality and Gaussian endpoint tail now also prove
+  p_n >= [exp(-d-1/2)/sqrt(2*pi)]*exp(-d^2*n/2)/(1+n)^(3/2) for n>=1,d>=0.
+  See checked_helpers/argmax-survival-lower-bound.lean. This lower bound
+  avoids the generating identity. PR20394 remains conditional: neither H1
+  nor H2 has been submitted as proved.
 - Remaining discrete formal tasks: record reversal/future independence; positive r; weighted Sparre–Andersen/Wiener–Hopf
   identity (or its finite coefficient form); elementary coefficient bounds;
   countable disjoint-event summation and integer-threshold comparisons.

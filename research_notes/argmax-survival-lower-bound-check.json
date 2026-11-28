@@ -1,0 +1,57 @@
+{
+  "scope": "Explicit lower bound for finite drifted Gaussian/Brownian survival. Original argmax comparison and tail upper bounds remain open.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/argmax-survival-lower-bound.lean",
+    "source_sha256": "efa0e060e47eb7bc09b18f6b3e9a2eecc2e23453dc8b4d16199224e4b17846c6",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T06:17:41.119506+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 9.367,
+    "finished_utc": "2026-11-28T06:17:50.487061+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "ArgmaxCyclicSurvival.total_positive_le_card_mul_survival": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxCyclicSurvival.gaussian_survival_ge_endpoint_div": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianEndpointLaw.gaussian_endpoint_hasLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianEndpoint.gaussian_endpoint_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxSurvivalLower.gaussian_survival_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxSurvivalLower.gaussian_survival_profile_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxSurvivalLower.brownian_survival_profile_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

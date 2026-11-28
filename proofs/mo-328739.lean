@@ -8,6 +8,8 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.NormNum
 import Mathlib.Data.Fintype.BigOperators
 
+import Mathlib.Analysis.MeanInequalities
+
 namespace VisitCounterexample
 open OMA.S_mo_328739
 open scoped BigOperators
@@ -139,6 +141,174 @@ theorem family_strict {m : ℕ} (hm : 0 < m) :
   linarith
 
 end PermanentViolation
+
+/-! The original argument applies an estimate for a positive visit count
+to every coordinate. The correction uses the prior restricted to visited
+coordinates. The separate logarithmic estimate also holds for every path. -/
+namespace CorrectVisitBounds
+open OMA.S_mo_328739
+open scoped BigOperators
+
+def finalCount {T k : ℕ} (s : Fin T → Fin k) (x : Fin k) : ℕ :=
+  (Finset.univ.filter (fun j => s j = x)).card
+
+noncomputable def harmonic (α : ℝ) (n : ℕ) : ℝ :=
+  ∑ i ∈ Finset.range n, ((i : ℝ)+1)^(-α)
+
+theorem grouped {T k : ℕ} (s : Fin T → Fin k) (μ : Fin k → ℝ) (α : ℝ) :
+    weightedVisits s μ α = ∑ x, μ x * harmonic α (finalCount s x) := by
+  induction T with
+  | zero => simp [weightedVisits, finalCount, harmonic]
+  | succ T ih =>
+    let pre : Fin T → Fin k := fun j => s j.castSucc
+    let last := s (Fin.last T)
+    have hvisit (i : Fin T) :
+        visits s i.castSucc (s i.castSucc) = visits pre i (pre i) := by
+      simp only [visits, Finset.card_filter, Fin.sum_univ_castSucc, pre, Fin.castSucc_le_castSucc_iff,
+        not_le.mpr i.castSucc_lt_last, false_and, if_false, add_zero]
+    have hcount (x : Fin k) : finalCount s x = finalCount pre x + if last = x then 1 else 0 := by
+      simp only [finalCount, Finset.card_filter, Fin.sum_univ_castSucc, pre, last]
+    have hlast : visits s (Fin.last T) last = finalCount s last := by
+      simp only [visits, finalCount, Fin.le_last, true_and]
+    have hdiff (x : Fin k) : μ x * harmonic α (finalCount s x) =
+        μ x * harmonic α (finalCount pre x) +
+        if last = x then μ last * ((finalCount pre last : ℝ)+1)^(-α) else 0 := by
+      rw [hcount]
+      by_cases h : last = x
+      · subst x; simp [harmonic, Finset.sum_range_succ, mul_add]
+      · simp [h]
+    have hsorted : weightedVisits s μ α = weightedVisits pre μ α +
+        ((finalCount pre last : ℝ) + 1)^(-α) * μ last := by
+      unfold weightedVisits
+      rw [Fin.sum_univ_castSucc]
+      simp_rw [hvisit]
+      change _ + (visits s (Fin.last T) last : ℝ)^(-α)*μ last = _
+      rw [hlast, hcount, if_pos rfl, Nat.cast_add, Nat.cast_one]
+    rw [hsorted, ih pre, Finset.sum_congr rfl (fun x _ => hdiff x), Finset.sum_add_distrib]
+    simp [mul_comm]
+end CorrectVisitBounds
+
+namespace CorrectVisitBounds
+open scoped BigOperators
+
+private theorem gain {x α : ℝ} (hx : 0 ≤ x) (h0 : 0 < α) (h1 : α < 1) :
+    (1-α) * (x+1)^(-α) ≤ (x+1)^(1-α) - x^(1-α) := by
+  have hp : 0 < x+1 := by linarith
+  have h := Real.geom_mean_le_arith_mean2_weighted (w₁ := 1-α) (w₂ := α)
+    (p₁ := x) (p₂ := x+1) (by linarith) h0.le hx hp.le (by ring)
+  have hpow := Real.rpow_pos_of_pos hp α
+  rw [Real.rpow_neg hp.le, Real.rpow_sub hp, Real.rpow_one]
+  field_simp
+  nlinarith
+
+theorem harmonic_fractional {α : ℝ} (h0 : 0 < α) (h1 : α < 1) (n : ℕ) (hn : 0 < n) :
+    (1-α)*harmonic α n ≤ (n:ℝ)^(1-α)-α := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    rcases n with _ | m
+    · simp [harmonic]
+    · have h := ih (Nat.succ_pos _)
+      have hg := gain (x := ((m+1 : ℕ):ℝ)) (by positivity) h0 h1
+      change (1-α)*(∑ i ∈ Finset.range (m+1+1), ((i:ℝ)+1)^(-α)) ≤ _
+      rw [Finset.sum_range_succ]
+      change (1-α)*(harmonic α (m+1) + _) ≤ _
+      rw [Nat.cast_succ (m+1)]
+      nlinarith
+
+theorem harmonic_one (n : ℕ) (hn : 0 < n) : harmonic 1 n ≤ 1 + Real.log (n:ℝ) := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    rcases n with _ | m
+    · simp [harmonic]
+    · let x : ℝ := ((m+1:ℕ):ℝ)
+      have hx : 0 < x := by dsimp [x]; positivity
+      have hx' : 0 < x+1 := by linarith
+      have hstep := Real.log_le_sub_one_of_pos (div_pos hx hx')
+      rw [Real.log_div hx.ne' hx'.ne'] at hstep
+      have heq : x/(x+1) - 1 = -(x+1)⁻¹ := by field_simp; ring
+      rw [heq] at hstep
+      have hi := ih (Nat.succ_pos _)
+      change (∑ i ∈ Finset.range (m+1+1), ((i:ℝ)+1)^(-(1:ℝ))) ≤ _
+      rw [Finset.sum_range_succ, Nat.cast_succ (m+1)]
+      change harmonic 1 (m+1) + (x+1)^(-(1:ℝ)) ≤ 1+Real.log (x+1)
+      rw [Real.rpow_neg hx'.le, Real.rpow_one]
+      change harmonic 1 (m+1) ≤ 1+Real.log x at hi
+      linarith
+end CorrectVisitBounds
+
+namespace CorrectVisitBounds
+open OMA.S_mo_328739
+open scoped BigOperators
+
+theorem counts_sum {T k : ℕ} (s : Fin T → Fin k) : (∑ x, finalCount s x) = T := by
+  simp only [finalCount, Finset.card_filter]
+  rw [Finset.sum_comm]
+  simp
+
+noncomputable def visitedPrior {T k : ℕ} (s : Fin T → Fin k) (μ : Fin k → ℝ) (x : Fin k) :=
+  if finalCount s x = 0 then 0 else μ x
+
+theorem corrected_fractional {T k : ℕ} (s : Fin T → Fin k) (μ : Fin k → ℝ)
+    (hμ : ∀ x, 0 ≤ μ x) {α : ℝ} (h0 : 0 < α) (h1 : α < 1) :
+    weightedVisits s μ α ≤
+      (priorNorm (visitedPrior s μ) α * (T:ℝ)^(1-α) -
+        α * ∑ x, visitedPrior s μ x)/(1-α) := by
+  let v := visitedPrior s μ
+  have hv (x : Fin k) : 0 ≤ v x := by dsimp [v, visitedPrior]; split <;> simp [hμ]
+  have hr : 0 < 1-α := by linarith
+  have hterm (x : Fin k) :
+      (1-α)*(μ x * harmonic α (finalCount s x)) + α*v x ≤
+        v x * ((finalCount s x:ℕ):ℝ)^(1-α) := by
+    by_cases hz : finalCount s x = 0
+    · simp [v, visitedPrior, hz, harmonic]
+    · have hh := mul_le_mul_of_nonneg_left (harmonic_fractional h0 h1 _
+          (Nat.pos_of_ne_zero hz)) (hμ x)
+      simp only [v, visitedPrior, if_neg hz]
+      nlinarith
+  have hc : (1/α).HolderConjugate (1/(1-α)) := by
+    rw [Real.holderConjugate_iff]
+    exact ⟨(lt_div_iff₀ h0).mpr (by linarith), by simp [one_div]⟩
+  have hhold := Real.inner_le_Lp_mul_Lq_of_nonneg Finset.univ
+    (f := v) (g := fun x => ((finalCount s x:ℕ):ℝ)^(1-α)) hc
+    (fun x _ => hv x) (fun _ _ => Real.rpow_nonneg (by positivity) _)
+  have hpow (x : Fin k) : (((finalCount s x:ℕ):ℝ)^(1-α))^(1/(1-α:ℝ)) = finalCount s x := by
+    rw [← Real.rpow_mul (by positivity), mul_one_div_cancel hr.ne', Real.rpow_one]
+  simp_rw [hpow] at hhold
+  have hm : (∑ x, (finalCount s x:ℝ)) = (T:ℝ) := by exact_mod_cast counts_sum s
+  rw [hm] at hhold
+  have hp : (∑ x, (v x)^(1/α))^α = priorNorm v α := by
+    unfold priorNorm; simp_rw [abs_of_nonneg (hv _)]
+  simp only [one_div, inv_inv] at hhold
+  rw [show (∑ x, (v x)^α⁻¹)^α = priorNorm v α by simpa [one_div] using hp] at hhold
+  have hs := Finset.sum_le_sum (s := Finset.univ) (fun x _ => hterm x)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ← grouped] at hs
+  apply (le_div_iff₀ hr).mpr
+  change _ ≤ priorNorm v α * _ - α*(∑ x, v x)
+  linarith [hs.trans hhold]
+
+theorem logarithmic {T k : ℕ} (s : Fin T → Fin k) (μ : Fin k → ℝ)
+    (hT : 0 < T) (hμ : ∀ x, 0 ≤ μ x) (hm : ∑ x, μ x = 1) :
+    weightedVisits s μ 1 ≤ Real.log (T:ℝ) + 1 := by
+  rw [grouped]
+  have hT' : 1 ≤ (T:ℝ) := by exact_mod_cast hT
+  have each (x : Fin k) : harmonic 1 (finalCount s x) ≤ Real.log (T:ℝ) + 1 := by
+    rcases Nat.eq_zero_or_pos (finalCount s x) with hz | hp
+    · simp [hz, harmonic]; linarith [Real.log_nonneg hT']
+    · have hb : finalCount s x ≤ T := by
+        simpa [finalCount] using
+          (Finset.card_le_card (Finset.filter_subset (fun j => s j = x) (Finset.univ : Finset (Fin T))))
+      have hlog := Real.log_le_log (by exact_mod_cast hp : (0:ℝ) < finalCount s x)
+        (by exact_mod_cast hb : (finalCount s x:ℝ) ≤ T)
+      linarith [harmonic_one _ hp]
+  calc
+    _ ≤ ∑ x, μ x * (Real.log (T:ℝ)+1) :=
+      Finset.sum_le_sum (fun x _ => mul_le_mul_of_nonneg_left (each x) (hμ x))
+    _ = _ := by rw [← Finset.sum_mul, hm, one_mul]
+
+end CorrectVisitBounds
+
 
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_328739.main) := by
   intro h

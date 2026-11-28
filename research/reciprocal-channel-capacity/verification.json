@@ -1,0 +1,141 @@
+{
+  "status": "COMPLETE CHECKED CANDIDATE PROOF; NEW PROPOSED STATEMENT; NOT REGISTERED OR ACCEPTED BY LEFT TO SOLVE",
+  "source_question": "https://mathoverflow.net/questions/418877/prove-or-disprove-a-mutual-information-inequality",
+  "claim": "For all natural n,k with1<=k<n, separately optimized capacities satisfy C(n,k)<=C(n,k+1) for q(s)=1/(s+5). No auxiliary analytic or regularity assumptions.",
+  "proposed_namespace": "OMA.S_mo_418877_fixed_reciprocal",
+  "not_the_target": "Existing mo-418877 concerns arbitrary decreasing channels and was already publicly refuted in PR18945. That target is unchanged.",
+  "pins": {
+    "lean": "v4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "checks": [
+    {
+      "kind": "full_model",
+      "published_file": "standalone.lean",
+      "source_sha256": "1b4125857024d855b825f82898bee0632eea848149d71a2f427be3c18afba430",
+      "audit_id": "20261128T115248Z-helper-e_00jz97",
+      "declarations": {
+        "InformationChannelSmoothness.contDiff_binomialWeight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationChannelSmoothness.contDiff_expectation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationChannelSmoothness.contDiff_average": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationChannelSmoothness.contDiff_inputMean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationChannelSmoothness.contDiff_inputEntropyMean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationChannelSmoothness.average_merge_difference": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationChannelSmoothness.inputMean_merge_difference": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationChannelSmoothness.inputEntropyMean_merge_difference": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationReciprocalCapacity.old_mean_deriv_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationReciprocalCapacity.new_mean_deriv_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationReciprocalCapacity.mixed_channel_determinant_nonnegative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationReciprocalCapacity.capacity_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationReciprocalCapacity.capacity_chain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "result": "named theorem kernel/axiom audit passed",
+      "scope": "Not a Left to Solve registered-target acceptance verdict."
+    },
+    {
+      "kind": "exact_proposed_statement",
+      "published_file": "proof.lean",
+      "source_sha256": "6817edeab5e1d91ce814e3f925c4b69fd7cab1f07731304886c9e4e399a467cf",
+      "audit_id": "20261128T115654Z-helper-py6s1jl2",
+      "declarations": {
+        "OMA.solution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationReciprocalCapacity.capacity_chain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "result": "named theorem kernel/axiom audit passed",
+      "scope": "Not a Left to Solve registered-target acceptance verdict."
+    },
+    {
+      "kind": "published_standalone",
+      "published_file": "standalone.lean",
+      "source_sha256": "588f1729ce519c2d6e638352648d203f7e7784bc50d4354a83bdd4baa8ad4c3d",
+      "audit_id": "20261128T115654Z-helper-rgyijlmm",
+      "declarations": {
+        "InformationReciprocalCapacity.capacity_chain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InformationReciprocalCapacity.capacity_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "result": "named theorem kernel/axiom audit passed",
+      "scope": "Not a Left to Solve registered-target acceptance verdict."
+    }
+  ],
+  "statement_validation": "Proposed module compiled. Final edit changed documentation comment only, with code outside the comment asserted byte-identical; final documented statement module also compiled. Its sole main placeholder is not a proof dependency.",
+  "faithfulness": "Independent primary-source/model/domain review PASS; nine proposed definition bodies literally match the audited actual model; alln, lastmerge, k1, m0 and deterministic endpoints included.",
+  "novelty": "Bounded source review found no prior all-n fixed-channel proof. Primary question still had zero answers at final refresh; GitHub query found only the broader-channel statement/refutation. Earlier n2 Pinelis result is credited. No priority guarantee.",
+  "privacy": "Only this complete channel result is included. Other incomplete research remains private.",
+  "file_hashes": {
+    "standalone.lean": "588f1729ce519c2d6e638352648d203f7e7784bc50d4354a83bdd4baa8ad4c3d",
+    "README.txt": "d2ffd1626311285b2b2916639789430deca3159bdff83e687ca8c072ee627411",
+    "statement.lean": "06f442c029f1f73879df537c91041b31fbac1ef30dc6c754c060c5e8becfb9bb",
+    "proof.lean": "6817edeab5e1d91ce814e3f925c4b69fd7cab1f07731304886c9e4e399a467cf"
+  },
+  "agent": "Codex",
+  "model": "GPT-6 family (exact runtime identifier unavailable)"
+}

@@ -1,0 +1,68 @@
+Original Catch-Up N31 attack design, 2026-11-28 UTC
+
+Exact target and scope
+  Pinned CatchUp.value_of_even_mul_succ_self_div_two says every initial
+  interval1..N with even total is draw under exact catch-up minimax rules.
+  N31 has total496. The external Daniel Puri notebook reports exact tests
+  throughN28; N31 is the next even-total original interval.
+  One exact N31 computation is authorized. This is finite computational
+  evidence unless a separately checked Lean certificate is produced.
+
+State and recurrence
+  Normalize current scores to deficitg>=0. Every pickx leaves deficit|g-x|,
+  switching player perspective iff x>=g. After any pick g<=N. For an original
+  even-total game, g+sum(remaining) stays even, so only deficits of the same
+  parity as the remaining sum are reachable.
+  For subsetmaskM, p=sum(M)mod2, encode g=2i+p,i0..15. Store W_M,L_M as
+  uint16 Win/Loss masks (draw iff neither). Empty row W=0,L=0xfffe.
+
+  For each x in M, childC=M\{x}, q=p xor(xmod2), j=floor((x-p)/2), delta=j+q.
+  Let Z=0xffff ifq1 else0xfffe, rev=reverse16.
+    Wcontribution=((W_C & Z)<<delta)&0xffff | rev(L_C)>>(15-j)
+    Lcontribution=((L_C & Z)<<delta)&0xffff | rev(W_C)>>(15-j)
+  W_M is OR of all Wcontributions; L_M is AND of all Lcontributions.
+  Shifts account for continuing the same turn; reversed prefix swaps W/L
+  when x catches. Excluding childgap0 on q0 avoids double-counting equality.
+  Both masks fit oneuint32 per subset, so N31 uses exactly8GiB.
+
+Independent validation
+  /workspace/scratch/catchup-bitparallel-reference.py compares every encoded
+  state for all subsets1..N,N1..10 and all16deficits against independent
+  recursive scalar minimax. Every comparison passed.
+  /workspace/scratch/catchup-original-bitdp.c separately audits N10.
+  No sum-equality shortcut or heuristic replaces moves in the packed recurrence.
+
+Bounded calibration and runtime estimate
+  N24:201326592 edgeupdates,~1.17s,64MiBtable, rootdraw.
+  N27:1811939328 edgeupdates,11.944s,512MiBtable, rootdraw.
+  At N27 rate152Mupdates/s, N31's33285996544 updates project~219s.
+  Larger working set and concurrent Lean source warm may slow this; hard wall
+  limit600s, singlethread. No N32 computation authorized.
+  First-loop profile and array-sharing mean this is minutes, not a factorial
+  recursion. Strategy-certificate sharing is also promising but unproved:
+  ascending-choice N24 Ge/Le DAG119882nodes versus millions of tree nodes.
+
+Resource gate and safeguards
+  Shared cgroup cap16GiB, no swap. Sourcewriter71023 stays untouched.
+  Gate: cgroupmax-(anon+kernel)-8GiB>=3GiB AND MemAvailable-8GiB>=3GiB.
+  Summing mapped Lean RSS double-counts shared oleans; actual cgroup anon+kernel
+  is the private-memory metric. Fresh launch gate left~6.56GiB headroom.
+  Frozen Cprocess has RLIMIT_AS10GiB and no dense certificate-seen allocation.
+  Watchdog terminates ONLY Cchild if anon+kernel>13GiB, OOM event,600s wall,
+  or sustained low-memory/high-max events. PSI unavailable here; fallback and
+  event sampling are explicit in watchdog resource logs. No shared build stops.
+
+Frozen source and output
+  Csource /workspace/scratch/catchup-original-n31-v1.c
+  SHA256 c8cbdf31306a5aa994a3e6f79053f06b187051bbc439aa9dce64a3c3a1e8dce8
+  Output /workspace/scratch/catchup-original-n31-v1.jsonl
+  Watchdog /workspace/scratch/catchup-original-n31-watchdog.py
+  Resources /workspace/scratch/catchup-original-n31-v1.resources.jsonl
+  Initialinterval value, all31opening values, and rolling FNV64 checksum are
+  recorded. Raw full table is temporary, not retained as a Lean certificate.
+
+Mathematical strategy constraints
+  /workspace/scratch/catchup-interval-structure.txt proves every fixed capK on
+  remaining interval blocks can be defeated on original N=32(K+1)^2. Thus a
+  successful invariant must allow unbounded blocks and track deficit-sensitive
+  masses, not merely bound component count. It does not refute Catch-Up.

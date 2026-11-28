@@ -1,0 +1,87 @@
+{
+  "scope": "Supporting result; no exact Left to Solve target acceptance claimed.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/scratch/argmax-gaussian-finite-tilt.lean",
+    "source_sha256": "341266325d2e3fc131b4ef851548f968cb8ed48cff9e3b2f05d94463542d29b4",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T05:50:41.035887+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 8.229,
+    "finished_utc": "2026-11-28T05:50:49.265521+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "FiniteProductDensity.pi_eq_withDensity_ofReal_prod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.pdf_real_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.pdf_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.gaussian_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.integral_gaussian_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.integrable_unit_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.prod_unit_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.pi_gaussian_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.integral_pi_gaussian_unit_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.event_pi_gaussian_negative_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.integrable_exp_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.measurableSet_positive_prefixes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ArgmaxGaussianTilt.positive_prefixes_negative_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "Supporting result; no exact Left to Solve target acceptance claimed.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/lean-workbench-public/checked_helpers/green28-sparse-all-gaps.lean",
+    "source_sha256": "eaa9cb13fefd8dd06895ece5a004d377572270850acc64b5cf947f8d9083133f",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T05:54:35.788393+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 6.596,
+    "finished_utc": "2026-11-28T05:54:42.384615+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "Green28SparseFirstGap.sparse_product_coeff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Green28SparseFirstGap.sparse_fraction_le_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Green28SparseFirstGap.no_sparse_midpoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Green28SparseFirstGap.sparse_fraction_le_half_all_gaps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

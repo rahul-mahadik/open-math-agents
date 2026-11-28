@@ -12,6 +12,9 @@ and a statement diagnostic. No original open conjecture is claimed solved.
   explicitly and adapts the accepted MO339137 bridge (credited in source);
   its self-contained Mathlib import audit passed. Original FC import audit
   still awaits the shared-library source build.
+  Sparse normalized factors1+cX^a+X^b now have checked bounds c<=1/2 for
+  0<c<1 (Q monic for the all-gap reflection), and are excluded outright
+  when a divides b, without requiring Q monic. See the exact hypotheses.
 - CatchUp: strict win/loss certificate checker and finite counterexamples to
   external GE/T2 statements about arbitrary adjacent-pair unions. The original
   interval conjecture and site R1.H1/H2 remain open. Exact pinned recurrence
@@ -30,6 +33,9 @@ and a statement diagnostic. No original open conjecture is claimed solved.
   Conditional reduction PR20394 passed the unchanged full local site checker;
   The profile integral also has checked explicit upper/lower tail bounds;
   finite convolution and factorial-weighted scalar bounds are checked too.
+  Finite Gaussian product tilt, arbitrary measurable event tilt, and the
+  positive-prefix survival tilt are now proved with actual Mathlib measures.
+  The survival generating identity and argmax tail estimates remain open.
   The original Brownian/random-walk probability estimates are not proved.
   https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/20394
 

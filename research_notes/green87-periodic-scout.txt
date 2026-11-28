@@ -1,0 +1,85 @@
+Green87 periodic-factor scout — 2026-11-28 UTC
+Read-only research. No lease, posting, computation certificate or Lean proof.
+
+Source: Green–Sawhney, The proportion of permutations fixing a k-set,
+arXiv2604.28116v1 (30 April2026),116pages.
+https://arxiv.org/html/2604.28116v1
+Local complete HTML/text: /workspace/scratch/green87-2604.28116.{html,txt}
+
+Source facts (Theorem1.1, Propositions1.3–1.4, Lemma10.1, Sections15–17)
+The asymptotic has f=c0 g*mu*mu', with nonzero positive measures mu,mu'.
+Here c0=sqrt(pi/2)(log2)^(3/2)exp(gamma(1/log2-1)), and
+  g(x)=sum_{D in Z}(log2)^(D-x)(1-exp(-2^(D-x))).
+Its Fourier coefficient is
+  ghat(m)=-(log2)^(-1)Gamma((loglog2+2pi i m)/log2),
+which never vanishes. Thus f is constant exactly when mu*mu' is Haar.
+Nonconstancy is explicitly conjectural; positivity of both measures does
+not settle it. The authors identify numerical simulation as difficult.
+
+Write c=-loglog2/log2. For rate-one Poisson arrivals u_i, define
+  rho_u(ell)=2^(u_ell-ell) # {eps in{0,1}^ell:
+                         sum eps_i 2^(-u_i) in[1-2^(-u_ell),1]}.
+For ordered integer multiset x_i having independent Pois(1/(j log2))
+multiplicities at j, define tau_x(ell)=2^(-ell)# {sum eps_i x_i}.
+Then for integer r, with zero contributions when rho or tau is zero,
+  muhat(r)=sqrt(2/pi)lim E[(ell-u_ell)^+rho_u(ell)^(c-2pi i r/log2)],
+  mu'hat(r)=sqrt(2/pi)lim E[(log2 x_ell-ell)^+tau_x(ell)^(c-2pi i r/log2)].
+The conditioned-walk truncations mu^(ell) in Proposition15.4 satisfy
+  dBL(mu^(ell),mu) << ell^(-eta/32).
+The paper permits eta=1/100, and this estimate has unspecified constants.
+The simpler arrival-process truncations above require further comparisons
+in Sections16–17, stated using o(1), not ready-to-use numerical error bars.
+
+Assessment and proposed attack (our inference)
+Rigorous finite certification is possible in principle, but the paper does
+not supply a tractable black-box certificate. The difficult computation is
+the two random subset-sum functionals and their limiting bias, not g.
+There is no logical impossibility: the obstruction is quantitative and
+algorithmic. Calling this an easy original problem would be misleading.
+
+The right certificate targets one Fourier mode, initially r=1. Let A_ell,
+B_ell denote the two finite expectation expressions above. Establish fully
+explicit errors E_ell,E'_ell bounding their distance to muhat(1),mu'hat(1).
+Deterministic interval enclosures excluding the closed disks of radii
+E_ell,E'_ell around zero prove both limiting coefficients nonzero, hence
+f nonconstant. This avoids resolving f's variation of less than2e-7 by
+subtracting nearly equal function values. It also avoids needing the whole
+measures or every Fourier mode. Proving mu and mu' separately nonuniform
+would be insufficient unless their nonzero modes overlap.
+
+For the conditioned truncations, a dBL error epsilon yields a Fourier
+error at most(1+2pi|r|)epsilon, a safe Lipschitz-norm bound. The published
+ell^(-1/3200) rate is far too weak at feasible ell without sharpening its
+proof: even an optimistic hidden constant1 barely decreases over enormous
+ell. Do not substitute differences between successive approximations for
+a certified limiting error. Do not treat Monte Carlo confidence intervals
+as deterministic proof enclosures.
+
+The easy smooth-kernel tail is explicit: if A=pi^2/log2, then
+  sum_{|m|>N}|ghat(m)| < (12/log2)e^(-A(N+1))/(1-e^(-A)).
+This follows by geometric summation of Lemma10.1. The paper evaluates
+ghat(0) approximately5.1278218186 and |ghat(1)| approximately2.4479026947e-7;
+these printed decimals are not themselves interval certificates. For f,
+multiply the kernel tail bound by c0*mu(total)*mu'(total). This analytic
+tail control does not bound the bias of either random-measure estimator.
+
+Credible next work is a bounded exploratory pilot, not a full claim:
+1. Evaluate the finite first-mode expectations for ell=8,12,16,20 (as
+   resources permit), using meet-in-the-middle interval subset-sum counts
+   for rho and exact integer sets/bitsets for tau. Track the complex signal,
+   sampling variance and truncation level separately. Importance sampling
+   through the paper's almost-positive conditioned walks may help variance.
+2. If both coefficients show a substantial stable signal, revisit Sections
+   7,8,15–17 to replace the global tiny-exponent estimates with explicit
+   first-mode-specific truncation bounds, using finite-state walk tails.
+3. Only after such bounds exist, replace stochastic estimation by verified
+   quadrature/finite enumeration plus explicit probability-tail bounds.
+   A finite ell computation alone cannot establish the limiting claim.
+
+Even a successful analytic/computational nonconstancy proof would not yet
+be a Lean proof of the exact pinned original: one must formalize the GS26
+asymptotic bridge and the equivalence using density of fractional log2 k
+subsequences, then prove the negation of the stated constant asymptotic.
+No such formal bridge is currently present in the pinned Green87 file.
+Recommendation: retain as an interesting original research prospect, but
+rank below a concrete accepted step with an available formal library route.

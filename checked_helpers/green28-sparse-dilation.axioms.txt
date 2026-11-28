@@ -1,0 +1,5 @@
+'Green28SparseDilation.contracted_product_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green28SparseDilation.contract_preserves_binary_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green28SparseDilation.sparse_product_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green28SparseDilation.positive_residue_before_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green28SparseDilation.no_sparse_dividing_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]

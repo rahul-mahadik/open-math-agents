@@ -1,0 +1,47 @@
+{
+  "scope": "Supporting result; no exact Left to Solve target acceptance claimed.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/lean-workbench-public/checked_helpers/green28-sparse-dilation.lean",
+    "source_sha256": "55d8ac71b284c129812d163082b6ab4b90f75d917ad8708176df7624caf46094",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T05:54:42.485406+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 4.223,
+    "finished_utc": "2026-11-28T05:54:46.708311+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "Green28SparseDilation.contracted_product_coeff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Green28SparseDilation.contract_preserves_binary_nonnegative": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Green28SparseDilation.sparse_product_coeff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Green28SparseDilation.positive_residue_before_top": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Green28SparseDilation.no_sparse_dividing_exponents": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

@@ -1,0 +1,81 @@
+Finished-build cache checkpoint
+===============================
+
+checkpoint.py never creates an archive or starts a build. Default execution is
+read-only status: pinned toolchain/dependency checks, active-writer detection,
+complete metadata inventory, installed compressor tools and destination space.
+It includes the entire FC tree, hidden .lake/packages and dependency build
+directories, the entire selected .elan tree, and the download cache if present.
+Directory symlinks are not followed silently; external dependencies block a plan.
+
+Current read-only estimate (2026-11-28, while the source warm was still active):
+135875 entries, about 12.96 GB unique payload. A conservative tar/PAX/manifest and
+compression-expansion budget was 13.68 GB; with a 2 GiB reserve it required 15.83 GB
+free, versus 16.53 GB then available. That is only about 707 MB excess headroom.
+It is an estimate from a changing tree, not a captured checkpoint. Further build
+growth both consumes disk and enlarges the archive budget. Remeasure after the
+warm stops. Actual zstd output should often be smaller, but the guard assumes
+no compression savings and does not promise a compression ratio.
+
+GNU tar, zstd, pigz/gzip and xz are installed. The prepared recipe uses zstd
+level 3 with 2 threads: fast, modest memory, with no extra uncompressed archive
+spool. Source prewarming should remain the only writer until it finishes; no
+capture was attempted while PID 71023/its Lean children were active.
+
+Status now
+----------
+  python3 checkpoint.py --output /workspace/checkpoints/lean-cache.tar.zst
+
+An active-writer or insufficient-space result returns ready=false and exit 2.
+Status creates no directories, manifest, archive, or download. Build completion
+is not inferred merely because no process is running: inspect the build exit
+status and expected compiled target artifacts first. A partially warmed but
+quiescent cache is still incrementally resumable, but must be labeled that way.
+
+Prepare only after the owner authorizes a checkpoint and writers have stopped
+----------------------------------------------------------------------------
+  python3 checkpoint.py --output /workspace/checkpoints/lean-cache.tar.zst \
+    --prepare-dir /workspace/checkpoints/cache-plan
+
+This writes only a new plan directory:
+  CHECKPOINT.json: FC/toolchain/dependency pins, platform, critical-file SHA256,
+    paths, inventory digest, space budget, and capture metadata.
+  SOURCE-MANIFEST.json: every source entry's path, type, size, timestamps and links.
+  CHECKPOINT.json.sha256: checksum of the prepared metadata.
+  capture.sh: guarded capture recipe; it is not executed by the planner.
+
+The recipe holds the same installed-kit FC lock used by the checker/bootstrap,
+checks pins/writers/inventory/free space immediately before capture, and writes
+only a .partial archive. It checks the same source inventory again afterward.
+Any error or changed source prevents finalization. Direct builds do not honor
+that lock; keep the source quiescent throughout. Use one installed kit path
+for the shared wrapper lock; another copied kit has its own lock directory. Normal source changes are caught
+by the before/after inventory; this is a guarded copy, not an atomic filesystem
+snapshot. Use a new plan/output path for every checkpoint. Existing archives or
+partials are never overwritten. A failed recipe leaves .partial for inspection,
+which is not a completed checkpoint and may consume disk until safely removed.
+
+Only after reviewing the plan and receiving capture authorization:
+  bash /workspace/checkpoints/cache-plan/capture.sh
+
+That recipe is the mutating operation. It runs tar|zstd, checks the plan again,
+finalizes without overwriting an existing file, and writes archive.sha256. The
+archive contains all source roots plus CHECKPOINT.json and SOURCE-MANIFEST.json.
+No such recipe was executed during development/tests of this tool.
+
+Resume on compatible Linux/architecture
+---------------------------------------
+Keep the archive and its .sha256 sidecar together on persistent storage. First
+verify the checksum; extract into a new staging directory, never over a running
+FC or elan tree. Review CHECKPOINT.json, verify the recorded Git commit and
+lake-manifest.json/lean-toolchain hashes, then point --fc/ELAN_HOME at the restored
+paths as appropriate. The archive preserves hardlinks and symlinks; absolute
+symlinks may require the original filesystem layout. System libraries outside
+the roots are not bundled, so a matching platform is required.
+
+  sha256sum -c /path/to/lean-cache.tar.zst.sha256
+  mkdir -p /path/to/new-staging
+  zstd -dc /path/to/lean-cache.tar.zst | tar -xf - -C /path/to/new-staging
+
+Revalidate the pin before running the upstream checker. Saving only lake pack
+or the root .lake/build would omit dependency builds and is insufficient.

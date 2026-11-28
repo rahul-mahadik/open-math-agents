@@ -1,0 +1,85 @@
+{
+  "scope": "finite exact transform audit, not asymptotic proof",
+  "audits": [
+    {
+      "n": 1,
+      "subsets": 2,
+      "parity_states_compared": 32,
+      "direct_cached_states": 32,
+      "elapsed_seconds": 3.4140999559895135e-05,
+      "even_total_full_interval_value": null
+    },
+    {
+      "n": 2,
+      "subsets": 4,
+      "parity_states_compared": 64,
+      "direct_cached_states": 64,
+      "elapsed_seconds": 0.0001177140002255328,
+      "even_total_full_interval_value": null
+    },
+    {
+      "n": 3,
+      "subsets": 8,
+      "parity_states_compared": 128,
+      "direct_cached_states": 128,
+      "elapsed_seconds": 9.254599990526913e-05,
+      "even_total_full_interval_value": 0
+    },
+    {
+      "n": 4,
+      "subsets": 16,
+      "parity_states_compared": 256,
+      "direct_cached_states": 256,
+      "elapsed_seconds": 0.00028014399958919967,
+      "even_total_full_interval_value": 0
+    },
+    {
+      "n": 5,
+      "subsets": 32,
+      "parity_states_compared": 512,
+      "direct_cached_states": 512,
+      "elapsed_seconds": 0.0004381580001791008,
+      "even_total_full_interval_value": null
+    },
+    {
+      "n": 6,
+      "subsets": 64,
+      "parity_states_compared": 1024,
+      "direct_cached_states": 1024,
+      "elapsed_seconds": 0.0010194579999733833,
+      "even_total_full_interval_value": null
+    },
+    {
+      "n": 7,
+      "subsets": 128,
+      "parity_states_compared": 2048,
+      "direct_cached_states": 2048,
+      "elapsed_seconds": 0.002724328000113019,
+      "even_total_full_interval_value": 0
+    },
+    {
+      "n": 8,
+      "subsets": 256,
+      "parity_states_compared": 4096,
+      "direct_cached_states": 4096,
+      "elapsed_seconds": 0.006582684000022709,
+      "even_total_full_interval_value": 0
+    },
+    {
+      "n": 9,
+      "subsets": 512,
+      "parity_states_compared": 8192,
+      "direct_cached_states": 8192,
+      "elapsed_seconds": 0.014631164000093122,
+      "even_total_full_interval_value": null
+    },
+    {
+      "n": 10,
+      "subsets": 1024,
+      "parity_states_compared": 16384,
+      "direct_cached_states": 16384,
+      "elapsed_seconds": 0.036401985000338755,
+      "even_total_full_interval_value": null
+    }
+  ]
+}

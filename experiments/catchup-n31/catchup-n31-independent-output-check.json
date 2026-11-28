@@ -1,0 +1,12 @@
+{
+  "status": "completed_computation_not_kernel_proof",
+  "source_sha256": "c8cbdf31306a5aa994a3e6f79053f06b187051bbc439aa9dce64a3c3a1e8dce8",
+  "output_sha256": "88f6e2af913b6be4192de9a340e89bb57212e6ad932395135f450b95a9ab968a",
+  "subset_count_verified": 2147483648,
+  "edge_count_verified": 33285996544,
+  "root_value": 0,
+  "all_31_openings_draw": true,
+  "checksum": "ce96aef98d7b3b4a",
+  "seconds": 157.11215,
+  "independent_parser_checks_passed": true
+}

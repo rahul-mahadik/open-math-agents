@@ -21,7 +21,8 @@ From /workspace/math-attack-infra:
   python3 attempt_ledger.py status
   python3 lease_supervisor.py status
   python3 bootstrap.py
-  python3 -m unittest -v test_triage.py test_pending_search.py test_check_proof.py test_bootstrap.py test_sessions.py
+  python3 checkpoint.py
+  python3 -m unittest -v test_triage.py test_pending_search.py test_check_proof.py test_bootstrap.py test_sessions.py test_checkpoint.py
 
 Global checker options must precede proof/helper:
 
@@ -200,9 +201,9 @@ these diagnostic commands themselves do not push or create PRs.
 
 Validation performed
 --------------------
-The complete suite has 53 tests: eleven scanner/step tests, thirteen scalable pending-
-search tests, five checker tests, ten bootstrap tests and fourteen bounded-session
-and ledger tests. Regression coverage includes stale metadata, untracked drafts,
+The complete suite has 60 tests: eleven scanner/step tests, thirteen scalable pending-
+search tests, five checker tests, ten bootstrap tests, fourteen bounded-session
+and ledger tests, and seven checkpoint-planning tests. Regression coverage includes stale metadata, untracked drafts,
 settled parents without direct proof files, exact/descendant matching, a global
 queue above 10000, one failed batch, result caps and incomplete responses,
 query/OR limits, persisted Retry-After cooldown and strict offline operation.
@@ -273,3 +274,16 @@ prewarm requires --run and verified pins; source fallback must also be explicitl
 chosen. It refuses active external Lean/Lake writers and uses the checker lock.
 See bootstrap-notes.txt. No duplicate prewarm or live-tree snapshot was started
 while the root agent's prewarm was active.
+
+Finished-build checkpoints
+--------------------------
+checkpoint.py is status-only by default and never creates an archive or starts
+a build. It inventories the complete hidden FC/dependency trees and elan,
+checks pins/writers/external links, and budgets space without assuming compression
+savings. Only an explicit --prepare-dir can write metadata and a guarded capture
+recipe, and preparation is refused while writers are active. The recipe remains
+unexecuted until the owner authorizes capture after the warm stops. It checks
+source consistency before/after, writes only .partial until those checks pass,
+and produces a final archive SHA256. See checkpoint-notes.txt for exact commands,
+restoration details and the narrow current disk headroom. No archive was created
+during development or tests.

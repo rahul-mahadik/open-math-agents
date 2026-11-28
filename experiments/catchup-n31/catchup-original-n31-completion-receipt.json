@@ -1,0 +1,138 @@
+{
+  "receipt_utc": "2026-11-28T05:55:22Z",
+  "case": "original Catch-Up on {1,...,31}, equal starting scores, Player1 takes exactly one first pick",
+  "computed_result": {
+    "n": 31,
+    "masks": 2147483648,
+    "edges": 33285996544,
+    "bytes": 8589934592,
+    "seconds": 157.11215,
+    "edges_per_second": 211861378.135,
+    "maxrss_kib": 8389120,
+    "audit_states": 0,
+    "original_gap0_present": true,
+    "original_root_value": 0,
+    "last_word": 0,
+    "all_draw_rows": 984940494,
+    "proof_ge": 0,
+    "proof_le": 0,
+    "proof_edges": 0,
+    "proof_seconds": 0.0
+  },
+  "all_first_opening_values_by_pick": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "27": 0,
+    "28": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0
+  },
+  "rolling_fnv64": "ce96aef98d7b3b4a",
+  "watchdog_initial_gate": {
+    "utc": "2026-11-28T05:51:12Z",
+    "cgroup_max": 17179869184,
+    "cgroup_current": 9551372288,
+    "anon": 677273600,
+    "kernel": 868155392,
+    "file": 7925325824,
+    "mem_available": 16928133120,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "psi": {
+      "available": false,
+      "fallback": "low_MemAvailable_or_new_high_max_events"
+    },
+    "stage": "initial_gate",
+    "gate": {
+      "passed": true,
+      "table_bytes": 8589934592,
+      "required_extra_bytes": 3221225472,
+      "cgroup_extra_bytes": 7044505600,
+      "host_extra_bytes": 8338198528
+    },
+    "source_sha256": "c8cbdf31306a5aa994a3e6f79053f06b187051bbc439aa9dce64a3c3a1e8dce8",
+    "binary_sha256": "0d76048166b701366d6c6c75b12f559e4fe84b44c9f04a14b45bbbcb4fd301bf",
+    "hashes_match": true
+  },
+  "watchdog_completion": {
+    "stage": "finished",
+    "abort_reason": null,
+    "child_returncode": 0,
+    "elapsed_seconds": 160.389
+  },
+  "compiler_command": "gcc -O3 -Wall -Wextra -std=c11 -D_POSIX_C_SOURCE=200809L /workspace/scratch/catchup-original-n31-v1.c -o /workspace/scratch/catchup-original-n31-v1",
+  "compiler_version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "launch_command": "python3 /workspace/scratch/catchup-original-n31-watchdog.py --launch",
+  "child_pid": 104205,
+  "source_writer_pid_untouched": 71023,
+  "artifacts": {
+    "source": {
+      "path": "/workspace/scratch/catchup-original-n31-v1.c",
+      "bytes": 6565,
+      "sha256": "c8cbdf31306a5aa994a3e6f79053f06b187051bbc439aa9dce64a3c3a1e8dce8"
+    },
+    "binary": {
+      "path": "/workspace/scratch/catchup-original-n31-v1",
+      "bytes": 16888,
+      "sha256": "0d76048166b701366d6c6c75b12f559e4fe84b44c9f04a14b45bbbcb4fd301bf"
+    },
+    "output": {
+      "path": "/workspace/scratch/catchup-original-n31-v1.jsonl",
+      "bytes": 3461,
+      "sha256": "88f6e2af913b6be4192de9a340e89bb57212e6ad932395135f450b95a9ab968a"
+    },
+    "resources": {
+      "path": "/workspace/scratch/catchup-original-n31-v1.resources.jsonl",
+      "bytes": 16457,
+      "sha256": "a0587ed2355448e21fe836aed170c62ffc41d628e8b00e8f9d7c1e42a8c4bdcc"
+    },
+    "stderr": {
+      "path": "/workspace/scratch/catchup-original-n31-v1.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "watchdog": {
+      "path": "/workspace/scratch/catchup-original-n31-watchdog.py",
+      "bytes": 7465,
+      "sha256": "34b4b5f45e24c2f63863f74cd2e195af723d816c73f9e773ac581df3dd703ff6"
+    }
+  },
+  "verification_boundary": "Exact finite C computation, checked algorithm on small states; not a Lean-kernel proof, no universal-conjecture claim.",
+  "n31_runs": 1,
+  "n32_run": false,
+  "resource_policy_history": {
+    "actual_run": "13GiB anon+kernel, OOM counters, 600s wall; PSI unavailable, conservative three-sample low-MemAvailable OR new-high/max-event proxy. No abort occurred.",
+    "post_run_root_correction": "Normal max events from clean mapped file-cache reclaim are diagnostic only when private and host headroom are healthy; retain hard 13GiB, OOM/oomkill/high, three low-MemAvailable<2GiB samples, and 600s guards. Runner/watchdog not edited after completion."
+  }
+}

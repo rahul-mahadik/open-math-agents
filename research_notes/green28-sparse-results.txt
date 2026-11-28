@@ -1,0 +1,13 @@
+Verified sparse-factor partial results
+
+For P=1+cX^a+X^b with0<a<b,0<c<1 and Q0=1,Qcoeff>=0, binary product:
+- all-gap theorem proves c<=1/2, assuming Q monic for reflection;
+- if a divides b, impossibility is proved without Q monicity;
+- generic contraction lemmas preserve the residue-zero binary/nonnegative product.
+These do not prove the unrestricted real factor conjecture or Green28.
+
+An exact quadratic-ring search tested3392 later-first-index cases, visiting
+12039824 DFS states; none produced a witness. 2015 state cutoffs and1293 degree
+cutoffs prevent exhaustive absence conclusions. First index2..8; top degrees
+5..15 or25..44, prospective product degrees111..300. Raw results/script remain
+in scratch; this bounded search is distinct from the earlier degree16..24 scan.

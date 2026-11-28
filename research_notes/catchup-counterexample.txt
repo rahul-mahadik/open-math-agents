@@ -60,3 +60,11 @@ Remaining task
   The actual interval conjecture remains open. A viable replacement for the
   adjacent-pair route must use extra interval structure or restrict pair shapes
   enough to exclude these witnesses. No site step has been solved here.
+
+Checked same-parity obstruction
+  The independent standalone source checked_helpers/catchup-even-pair-counterexample.lean
+  proves LOSS at scores(0,1), firstMove=false, for the five ALL-EVEN starts
+  {96,106,114,134,172}: remaining{96,97,106,107,114,115,134,135,172,173}.
+  Thus merely requiring pair starts to have one parity does not repair GE.
+  Four named declarations passed a fresh frozen-source kernel/axiom audit.
+  This is still an auxiliary-claim diagnostic; the interval conjecture remains open.

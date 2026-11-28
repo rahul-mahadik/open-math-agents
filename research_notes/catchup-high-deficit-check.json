@@ -1,0 +1,37 @@
+{
+  "scope": "Supporting result using exact copied pinned recurrence; original-import audit remains pending.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/lean-workbench-public/checked_helpers/catchup-high-deficit.lean",
+    "source_sha256": "d9e958426b64c679430d321542044a8a6b33852e5f3c2da2276749443dcdc07c",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 300,
+    "started_utc": "2026-11-28T05:34:29.831316+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 4.575,
+    "finished_utc": "2026-11-28T05:34:34.406613+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "CatchUpHighDeficit.high_deficit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpHighDeficit.high_deficit_subtraction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpHighDeficit.high_deficit_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

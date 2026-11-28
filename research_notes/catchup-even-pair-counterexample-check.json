@@ -1,0 +1,42 @@
+{
+  "scope": "Supporting result using exact copied pinned recurrence; original-import audit remains pending.",
+  "job": {
+    "mode": "helper",
+    "source": "/workspace/lean-workbench-public/checked_helpers/catchup-even-pair-counterexample.lean",
+    "source_sha256": "93456f11a13c9e9716ab710bae9b8e1693562f2c4aed23d18cf51cb1229ee3a4",
+    "repository": "/workspace/open-math-agents",
+    "formal_conjectures": "/workspace/open-math-agents/.oma/formal-conjectures",
+    "timeout_seconds": 600,
+    "started_utc": "2026-11-28T05:32:16.342233+00:00",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "duration_seconds": 14.996,
+    "finished_utc": "2026-11-28T05:32:31.338257+00:00"
+  },
+  "verdict": {
+    "verdict": "helpers_verified",
+    "reason": "named helper declarations compile with allowed axioms",
+    "axioms": {
+      "CatchUpCertificate.check_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.five_even_pair_counterexample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.all_starts_even": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CatchUpCertificate.external_GE_even_starts_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked."
+  }
+}

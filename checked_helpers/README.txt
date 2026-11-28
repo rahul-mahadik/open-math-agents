@@ -16,6 +16,9 @@ and a statement diagnostic. No original open conjecture is claimed solved.
   external GE/T2 statements about arbitrary adjacent-pair unions. The original
   interval conjecture and site R1.H1/H2 remain open. Exact pinned recurrence
   bodies were copied and compared textually; original-FC-import audit is pending.
+  An all-even-start counterexample also rejects a parity-only GE repair.
+  The high-deficit theorem proves a paired response for g >= number of pairs,
+  with the stated lower bound on every start; small deficits remain outside it.
 - Security LP: the old binary-dimension output promise is impossible; an
   already-pending corrected reduction supplies the repair route. This does
   not refute the security-game conjecture.
@@ -34,3 +37,6 @@ Use the exact Lean v4.33.1 and pinned Mathlib described in research-infra.
 Named axioms audits use only propext, Classical.choice and Quot.sound.
 The copied recurrence definitions in narrow check files are explicitly marked;
 helper verification is distinct from full target acceptance by the site.
+
+These are standalone audit files. Several copy the same pinned declarations
+and reuse namespaces, so check each file separately.

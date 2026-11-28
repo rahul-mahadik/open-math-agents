@@ -1,0 +1,36 @@
+Frozen theorem scope
+
+Source: checked_helpers/catchup-high-deficit.lean.
+For every finite set A of positive, nonadjacent pair starts, let U(A) be
+the union of {a,a+1} for a in A and let k = card A. With firstMove=false,
+scores s,t, and deficit g=t-s, the theorem assumes s+k<=t and
+  for every a in A, t+k<=s+a+1.
+It proves valueAux U(A) s t false is not win. If s+k<t, it proves loss.
+The equivalent subtraction form assumes g+k-1<=a for each start; a
+gap-only corollary sets s=0,t=g. Empty sets and all natural score values
+are included. The theorem uses neither a parity assumption nor a fixed
+number of pairs.
+
+The paired strategy replies to either chosen member with its mate.
+Both picks catch the current opponent because g>=k>=1 and a>=g+k-1.
+The new deficit is g+1 or g-1, and the pair count becomes k-1.
+The start bound and deficit bound are preserved; a strict deficit bound
+stays strict. Strong induction on A proves every initial move nonwinning,
+or losing in the strict case. Exact Outcome.best lemmas cover all legal
+moves; no computational sampling is used in this proof.
+
+This is a sufficient high-deficit/minimum-start condition for arbitrary
+finite pair unions. It is not a proof of the original interval Catch-Up
+conjecture or of a site step. In particular, it does not settle small
+deficits or pair unions whose starts violate the lower bound.
+
+Audit scope
+The file uses minimal Mathlib imports and copies the exact pinned Outcome,
+Outcome.neg, Outcome.best, and valueAux definitions in namespace
+PinnedCatchUp. It includes the Formal Conjectures Apache-2.0 notice and
+Daniel Puri's MIT notice for the adapted pair API, with the exact commit.
+Outcome.best fold lemmas credit @tatashbar's reduction. No original-import
+audit is claimed; that awaits the parent-managed source prewarm. The final
+kernel output and SHA256 hashes are recorded in adjacent receipt files.
+The helper formalization used no extra source build or site lease; the root
+coordinated the publication and site handoff separately.

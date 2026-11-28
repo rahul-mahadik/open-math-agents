@@ -1,16 +1,23 @@
 {
-  "scope": "Textual copied-definition audit, comments and whitespace ignored; this is separate from kernel compilation and an original-import target check.",
+  "scope": "Textual copied-definition audit, comments and whitespace ignored; separate from kernel compilation and an original-import target check.",
   "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "upstream_file": "/workspace/open-math-agents/.oma/formal-conjectures/FormalConjectures/Paper/CatchUpConjecture.lean",
-  "candidate": "/workspace/scratch/catchup-t2-counterexample.lean",
+  "normalized_sha256": {
+    "Outcome_and_folds": "faf24c8bc234c51988ee795ea530d3f50e7a8cbe64310baea00f600e651d07c4",
+    "valueAux": "7adb24e5cb2369a7e9729b3ba54e2d6ccef1aedcd42bf552070c99b6a211eb9c"
+  },
   "comparisons": {
-    "Outcome_and_folds": {
-      "equal": true,
-      "sha256": "faf24c8bc234c51988ee795ea530d3f50e7a8cbe64310baea00f600e651d07c4"
+    "catchup-auxiliary-counterexamples.lean": {
+      "Outcome_and_folds": true,
+      "valueAux": true
     },
-    "valueAux": {
-      "equal": true,
-      "sha256": "7adb24e5cb2369a7e9729b3ba54e2d6ccef1aedcd42bf552070c99b6a211eb9c"
+    "catchup-even-pair-counterexample.lean": {
+      "Outcome_and_folds": true,
+      "valueAux": true
+    },
+    "catchup-high-deficit.lean": {
+      "Outcome_and_folds": true,
+      "valueAux": true
     }
   }
 }

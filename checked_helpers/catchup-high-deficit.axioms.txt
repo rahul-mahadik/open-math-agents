@@ -1,0 +1,3 @@
+'CatchUpHighDeficit.high_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatchUpHighDeficit.high_deficit_subtraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatchUpHighDeficit.high_deficit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

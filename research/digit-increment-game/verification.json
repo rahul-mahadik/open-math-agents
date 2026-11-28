@@ -1,0 +1,64 @@
+{
+  "status": "COMPLETE CHECKED CANDIDATE FOR ORIGINAL ALL-TARGET CLAIM; HUMAN STATEMENT REVIEW AND ORIGINAL TARGET ACCEPTANCE PENDING",
+  "source": "https://mathoverflow.net/questions/315018/a-combinatorial-number-game",
+  "original_discussion": "https://math.stackexchange.com/questions/2985890/a-number-game-for-two",
+  "exact_claim": "After prescribedopening1,2, Bob wins EVERY natural targetN>36 under positive decimal-digit increments and reach-or-overshoot stopping.",
+  "model": "Exact finite Boolean backward induction, next-mover convention, termination bytarget\u2212current.",
+  "pins": {
+    "lean": "v4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "audit_id": "20261128T133531Z-helper-fw3ia1d6",
+  "audit_result": "helpers_verified",
+  "audit_scope": "Supporting lemmas only; no Left to Solve target or upstream submission acceptance was checked.",
+  "declaration_axioms": {
+    "DigitIncrementGame.winning": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DigitIncrementGame.winning_eq_of_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DigitIncrementGame.winning_eq_false_of_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DigitIncrementGame.twenty_four_wins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DigitIncrementGame.twenty_two_loses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DigitIncrementGame.initial_loses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DigitIncrementGame.bob_wins_all_targets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "file_hashes": {
+    "standalone.lean": "838265c8854ff9ce09367d42ca733fecac00637ab2939e8b32943ee1f65f0f1b",
+    "README.txt": "658f983ca793c798859d1dd07dba05513de9f27faa0f9d2584ffd6a20fcba6a5"
+  },
+  "independent_faithfulness_review": {
+    "result": "PASS",
+    "sha256": "e3bd57cd90557d5e9928b846d81313f276c60f239d5925f99505a0ec5b1e51df"
+  },
+  "proof_method": "Uniform local two-case handproof for everyN>36; no boundary assumptions or finite oracle.",
+  "registry": "Cataloguedmo315018, no approved Lean statement. Proper one-file statement PR then human translation review, then ordinary proof PR.",
+  "not_claimed": "No original-target acceptance, no classification of targets<=36, no priority guarantee.",
+  "novelty": "No full prior proof found in bounded current MO/MSE answers/comments, linked-code and canonical PR search; not an exhaustive novelty guarantee."
+}
